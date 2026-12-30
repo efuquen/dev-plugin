@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="dev-plugin logo">
+  <defs>
+    <linearGradient id="branchGrad" x1="20" y1="16" x2="96" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6366F1" />
+      <stop offset="100%" stop-color="#0EA5E9" />
+    </linearGradient>
+    <linearGradient id="checkGrad" x1="62" y1="22" x2="108" y2="70" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#10B981" />
+      <stop offset="100%" stop-color="#059669" />
+    </linearGradient>
+  </defs>
+
+  <!-- Main vertical trunk -->
+  <line x1="34" y1="40" x2="34" y2="88" stroke="url(#branchGrad)" stroke-width="9" stroke-linecap="round" />
+
+  <!-- Branch curving into the verified badge -->
+  <path d="M 34 84 C 34 62, 84 82, 84 64" fill="none" stroke="url(#branchGrad)" stroke-width="9" stroke-linecap="round" />
+
+  <!-- Top and bottom commit nodes -->
+  <circle cx="34" cy="30" r="10" fill="none" stroke="url(#branchGrad)" stroke-width="8" />
+  <circle cx="34" cy="98" r="10" fill="none" stroke="url(#branchGrad)" stroke-width="8" />
+
+  <!-- Verified checkmark badge -->
+  <circle cx="84" cy="46" r="23" fill="url(#checkGrad)" />
+  <path d="M 73 46.5 L 80.5 54 L 95.5 38.5" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+</svg>
