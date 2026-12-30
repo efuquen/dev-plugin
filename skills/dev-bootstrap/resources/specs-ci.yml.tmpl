@@ -1,0 +1,37 @@
+# Optional CI workflow for repositories adopting dev-plugin's specification
+# and roadmap validators without vendoring them. Copy to .github/workflows/specs.yml
+# and pin `ref` to a tagged release or commit SHA of efuquen/dev-plugin.
+name: Specifications & Roadmap
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/checkout@v4
+        with:
+          repository: efuquen/dev-plugin
+          ref: main # Pin to a release tag or commit SHA for reproducibility
+          path: .dev-plugin
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Validate ROADMAP.md
+        if: hashFiles('ROADMAP.md') != ''
+        run: node .dev-plugin/skills/dev-track/scripts/validate-roadmap.mjs ROADMAP.md
+
+      - name: Validate specifications and TRACEABILITY.md
+        if: hashFiles('specifications/requirements/*.md', 'specifications/requirements/**/*.md') != ''
+        run: |
+          node .dev-plugin/skills/dev-spec/scripts/dist/cli.cjs --root .
+          if [ -f TRACEABILITY.md ]; then
+            node .dev-plugin/skills/dev-spec/scripts/dist/cli.cjs --root . --check-report < TRACEABILITY.md
+          fi

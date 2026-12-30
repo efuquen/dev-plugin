@@ -22,6 +22,8 @@ Before creating or editing files:
 3. Check for existing `AGENTS.md`, `CONTRIBUTING.md`, `ROADMAP.md`,
    `.github/ISSUE_TEMPLATE/`, or `.agents/` files so you merge rather than
    clobber existing project conventions.
+4. Inventory `specifications/`, any existing requirement and contract records,
+   validation scripts and traceability links before choosing destinations.
 
 ## 2. Optional VCS Setup (Colocated JJ + Git)
 
@@ -50,9 +52,38 @@ to match the target repository:
      `./resources/issue-templates/`.
 5. **`.agents/plugins.json`** (only if the repo should pin `dev-plugin` for
    collaborators rather than relying on each developer's global config).
+6. **`.github/workflows/specs.yml`** (optional, from
+   [resources/specs-ci.yml.tmpl](./resources/specs-ci.yml.tmpl)):
+   - Add when the repo wants GitHub Actions CI to enforce `ROADMAP.md` and
+     `specifications/` validation using `dev-plugin`'s bundled validators
+     without vendoring them. Pin `ref` to a release tag or commit SHA.
+
+### Required specification directories
+
+Create both directories from the repository root for every new or existing
+project. Keep them in fresh clones by adding a hidden `.gitkeep` only to
+empty directories. Do not seed example requirements or contracts.
+
+```sh
+for dir in specifications/requirements specifications/contracts; do
+  mkdir -p "$dir" || exit 1
+  entries=$(ls -A "$dir") || exit 1
+  if [ -z "$entries" ]; then touch "$dir/.gitkeep" || exit 1; fi
+done
+```
+
+- Put `REQ-<DOMAIN>-<NNN>.md` under `specifications/requirements/`.
+- Put `<DOMAIN>-<TOPIC>-<NNN>.yaml` under `specifications/contracts/`.
+- Use the [dev-spec layout and migration rules](../dev-spec/SKILL.md) for
+  existing records. Check for collisions before moving files. Update links,
+  validators and report paths. Keep unrelated files intact.
+- Include both paths in project guidance, even when adapting existing files.
 
 ## 4. Verify & Hand Off
 
+- Run the placement check in `dev-spec`. Verify both directories will exist
+  after checkout. When records exist, validate them and compare the discovered
+  IDs with the inventory. Report any omissions or collisions before handoff.
 - Review `jj status` / `git status` and confirm no existing files were
   accidentally overwritten.
 - Verify all links and commands in the generated `AGENTS.md` and
