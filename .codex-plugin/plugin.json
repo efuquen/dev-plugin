@@ -1,0 +1,20 @@
+{
+  "name": "dev-plugin",
+  "version": "0.1.0",
+  "description": "Reusable software engineering workflow plugin: JJ/Git GitHub PRs and inline reviews, roadmap/issue tracking, DbC + TDD implementation, verification and coverage gates, doc reviews, behavioral specs, and repo bootstrapping.",
+  "author": {
+    "name": "efuquen",
+    "url": "https://github.com/efuquen"
+  },
+  "repository": "https://github.com/efuquen/dev-plugin",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Dev Workflow",
+    "shortDescription": "Plan, implement, verify, and review software changes.",
+    "defaultPrompt": [
+      "Bootstrap this repository with AGENTS.md, ROADMAP.md, and issue templates",
+      "Plan the next vertical slice and implement it using DbC and TDD",
+      "Push my current bookmark, open a PR, and monitor GitHub CI"
+    ]
+  }
+}
