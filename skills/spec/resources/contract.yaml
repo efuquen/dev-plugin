@@ -1,0 +1,32 @@
+id: AUTH-TOKEN-001
+version: 1
+title: Issue a bounded session token
+status: draft
+domain: auth
+criticality: critical
+requirements: [REQ-AUTH-001]
+traces:
+  REQ-AUTH-001/B-01: [POST-01]
+  REQ-AUTH-001/B-02: [INV-01, ERR-01]
+description: Issue a signed session token bounded to 1..=3600 seconds.
+preconditions:
+  - id: PRE-01
+    description: The caller supplies a non-empty principal ID for an active account and ttl_seconds in 1..=3600.
+postconditions:
+  - id: POST-01
+    description: A signed token is returned that verifies under the active key until expires_at.
+invariants:
+  - id: INV-01
+    description: Existing active tokens for the same principal remain valid and unchanged.
+errors:
+  - id: ERR-01
+    description: ttl_seconds is outside 1..=3600.
+    behavior: Reject without signing or mutating state (non-retryable).
+  - id: ERR-02
+    description: The active signing key cannot be read.
+    behavior: Fail cleanly without partial state (retryable).
+side_effects:
+  - Reads the active signing key and system clock; performs no writes.
+related: []
+verification:
+  required: [unit, property, mutation]

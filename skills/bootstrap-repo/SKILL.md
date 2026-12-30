@@ -1,0 +1,61 @@
+---
+name: bootstrap-repo
+description: >-
+  Scaffold a new or existing repository to adopt the dev-plugin engineering
+  workflow: optional colocated JJ + Git initialization, a slim project-specific
+  AGENTS.md, CONTRIBUTING.md, ROADMAP.md, GitHub issue templates, and optional
+  .agents/plugins.json wiring. Use when setting up a new repo or onboarding an
+  existing repo onto dev-plugin.
+---
+
+# Bootstrap Repository for `dev-plugin`
+
+Onboard a repository cleanly without duplicating `dev-plugin`'s universal rules
+into every project.
+
+## 1. Inspect the Target Repository
+
+Before creating or editing files:
+1. Check existing VCS setup (`.jj/`, `.git/`, remote URL).
+2. Identify the language/toolchain (`Cargo.toml`, `package.json`,
+   `pyproject.toml`, `go.mod`, `justfile`, etc.).
+3. Check for existing `AGENTS.md`, `CONTRIBUTING.md`, `ROADMAP.md`,
+   `.github/ISSUE_TEMPLATE/`, or `.agents/` files so you merge rather than
+   clobber existing project conventions.
+
+## 2. Optional VCS Setup (Colocated JJ + Git)
+
+If the user wants colocated JJ + Git and `.jj/` does not yet exist:
+- Existing Git repo: `jj git init --colocate`
+- Brand-new directory: `jj git init --colocate <path>`
+
+## 3. Scaffold Core Project Files
+
+Use the starter templates under `./resources/` and customize all `<placeholders>`
+to match the target repository:
+
+1. **`AGENTS.md`** from [resources/AGENTS.md.tmpl](./resources/AGENTS.md.tmpl):
+   - Keep it **thin**: only project purpose, stack, verification commands,
+     repo-specific domain/security constraints, and local directory pointers.
+   - Do **not** copy `dev-plugin`'s universal PR, TDD, or tracking rules into
+     the repo's `AGENTS.md`.
+2. **`CONTRIBUTING.md`** from
+   [resources/CONTRIBUTING.md.tmpl](./resources/CONTRIBUTING.md.tmpl):
+   - Document local setup, exact verification commands, and definition of done.
+3. **`ROADMAP.md`** from
+   [resources/ROADMAP.md.tmpl](./resources/ROADMAP.md.tmpl):
+   - Initialize the four-column delivery table under `## Delivery order`.
+4. **`.github/ISSUE_TEMPLATE/`** (optional, recommended for GitHub repos):
+   - Copy `feature.md`, `defect.md`, and `decision.md` from
+     `./resources/issue-templates/`.
+5. **`.agents/plugins.json`** (only if the repo should pin `dev-plugin` for
+   collaborators rather than relying on each developer's global config).
+
+## 4. Verify & Hand Off
+
+- Review `jj status` / `git status` and confirm no existing files were
+  accidentally overwritten.
+- Verify all links and commands in the generated `AGENTS.md` and
+  `CONTRIBUTING.md` match the repo's real paths and scripts.
+- Summarize what was scaffolded and list any remaining placeholders (such as
+  GitHub milestone/tracker URLs in `ROADMAP.md`).
