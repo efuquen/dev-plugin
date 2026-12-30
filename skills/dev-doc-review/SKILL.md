@@ -1,5 +1,5 @@
 ---
-name: doc-review
+name: dev-doc-review
 description: >-
   Write and review contract-oriented inline source documentation (Rustdoc,
   TSDoc, Python docstrings, Go doc comments) and repository Markdown/ADR

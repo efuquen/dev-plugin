@@ -1,5 +1,5 @@
 ---
-name: implement-change
+name: dev-implement
 description: >-
   Plan and implement features, bug fixes, and refactors using vertical slices,
   riskiest-assumption-first experiments, Design by Contract (DbC), and strict
@@ -67,7 +67,7 @@ production panics/unwraps or non-null assertions without explicit justification.
 - Use deterministic fakes for repeatable offline tests, and exercise real
   dependencies at the earliest safe, authorized opportunity (using synthetic
   data and explicit opt-in for live services).
-- Load `verify-change` before handoff to run the required verification matrix
-  and changed-code coverage checks, and `doc-review` when public docs change.
+- Load `dev-verify` before handoff to run the required verification matrix
+  and changed-code coverage checks, and `dev-doc-review` when public docs change.
 - At handoff, state: what can be tried now, what was actually exercised vs.
   simulated, red/green evidence, and any open gaps or next decisions.

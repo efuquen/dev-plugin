@@ -27,10 +27,10 @@ Load the matching skill before starting work in that area:
 
 | Task | Skill |
 | :--- | :--- |
-| Commits, bookmarks, pushing, PRs, CI, or PR reviews | `github-pr` |
-| Roadmap, milestones, issues, project board, or increment trials | `github-tracking` |
-| Planning vertical slices, DbC + TDD implementation, bug fixes, refactors | `implement-change` |
-| Verification strategy, changed-code coverage gates, or gate exceptions | `verify-change` |
-| Writing or reviewing inline source docs or Markdown/ADR docs | `doc-review` |
-| Authoring or reviewing requirements, contracts, or traceability | `spec` |
-| Onboarding a new or existing repo onto this workflow | `bootstrap-repo` |
+| Commits, bookmarks, pushing, PRs, CI, or PR reviews | `dev-pr` |
+| Roadmap, milestones, issues, project board, or increment trials | `dev-track` |
+| Planning vertical slices, DbC + TDD implementation, bug fixes, refactors | `dev-implement` |
+| Verification strategy, changed-code coverage gates, or gate exceptions | `dev-verify` |
+| Writing or reviewing inline source docs or Markdown/ADR docs | `dev-doc-review` |
+| Authoring or reviewing requirements, contracts, or traceability | `dev-spec` |
+| Onboarding a new or existing repo onto this workflow | `dev-bootstrap` |

@@ -1,5 +1,5 @@
 ---
-name: github-pr
+name: dev-pr
 description: >-
   Manage commits, bookmarks/branches, pushes, GitHub pull requests, CI checks,
   inline line-level PR reviews, review replies, and thread resolution using

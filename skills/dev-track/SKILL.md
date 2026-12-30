@@ -1,5 +1,5 @@
 ---
-name: github-tracking
+name: dev-track
 description: >-
   Manage roadmap milestones, GitHub issues, project board stages, increment
   planning, maintainer trial records, and handoff reconciliation. Use whenever
@@ -49,7 +49,7 @@ See [roadmap-contract.md](./references/roadmap-contract.md) for the four-column
     revision-specific evidence (red/green checks, commands, coverage, gaps) and
     the change is committed locally.
 - **Keep unfinished work open.** Issue closure does not replace the pull
-  request workflow (`github-pr`).
+  request workflow (`dev-pr`).
 
 ## 3. Programmatic Updates & Verification
 

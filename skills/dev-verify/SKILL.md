@@ -1,5 +1,5 @@
 ---
-name: verify-change
+name: dev-verify
 description: >-
   Select verification methods by guarantee type, run pre-handoff verification
   suites, check changed-code coverage gates, and govern verification

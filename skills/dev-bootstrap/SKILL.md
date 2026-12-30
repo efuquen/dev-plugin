@@ -1,5 +1,5 @@
 ---
-name: bootstrap-repo
+name: dev-bootstrap
 description: >-
   Scaffold a new or existing repository to adopt the dev-plugin engineering
   workflow: optional colocated JJ + Git initialization, a slim project-specific

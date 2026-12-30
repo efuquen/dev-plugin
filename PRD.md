@@ -34,31 +34,31 @@ dev-plugin/
 ├── rules/
 │   └── AGENTS.md                      # Thin, universal always-on rules & skill router
 └── skills/
-    ├── github-pr/
+    ├── dev-pr/
     │   ├── SKILL.md                   # JJ bookmarks, PR lifecycle, CI, implementer & reviewer flows
     │   └── references/
     │       └── review-checklist.md    # Detailed inline-review & thread-resolution reference
-    ├── github-tracking/
+    ├── dev-track/
     │   ├── SKILL.md                   # Roadmap, milestones, issues, board stages, increment trials
     │   └── references/
     │       └── roadmap-contract.md    # 4-column delivery table contract & board conventions
-    ├── implement-change/
+    ├── dev-implement/
     │   └── SKILL.md                   # Vertical slices, riskiest-assumption-first, DbC + TDD loop
-    ├── verify-change/
+    ├── dev-verify/
     │   ├── SKILL.md                   # Verification strategy, changed-code coverage, exceptions
     │   └── references/
     │       └── verification-matrix.md # Verification methods by guarantee type & coverage defaults
-    ├── doc-review/
+    ├── dev-doc-review/
     │   ├── SKILL.md                   # Inline source docs & repo Markdown/ADR review procedure
     │   └── references/
     │       ├── source-doc-templates.md    # Rustdoc/TSDoc/docstring examples with contract headings
     │       └── markdown-doc-checklist.md  # Guides, README, architecture & ADR review checklist
-    ├── spec/
+    ├── dev-spec/
     │   ├── SKILL.md                   # Requirement + contract authoring, lifecycle, traceability
     │   └── resources/
     │       ├── requirement.md         # Starter REQ-DOMAIN-NNN template
     │       └── contract.yaml          # Starter DOMAIN-TOPIC-NNN template
-    └── bootstrap-repo/
+    └── dev-bootstrap/
         ├── SKILL.md                   # Scaffolds a new/existing repo to adopt dev-plugin
         └── resources/
             ├── AGENTS.md.tmpl         # Thin project-specific AGENTS.md template
@@ -82,7 +82,7 @@ Only invariants that apply to *every* turn belong in `rules/AGENTS.md`:
 
 ## 5. Planned Skills
 
-### 5.1 `github-pr`
+### 5.1 `dev-pr`
 - **When to activate:** Creating/updating commits and bookmarks, pushing feature branches, opening/updating GitHub PRs, monitoring CI, responding to PR review comments, or performing a PR review.
 - **Core workflow:**
   - Inspect `jj status` and `jj log -n 5` before changes; describe completed changes and use `jj new` for the next.
@@ -94,7 +94,7 @@ Only invariants that apply to *every* turn belong in `rules/AGENTS.md`:
   - Merge through GitHub only with explicit authorization; fetch and verify `main` before starting dependent work.
 - **Fallback:** If the repo uses plain Git (no `.jj/` directory), apply the same single-branch, dry-run push, PR, and review rules using `git`.
 
-### 5.2 `github-tracking`
+### 5.2 `dev-track`
 - **When to activate:** Planning a milestone or increment, creating/updating GitHub issues or project board cards, recording maintainer trial observations, or reconciling roadmap/milestone state at handoff.
 - **Core workflow:**
   - Follow the `ROADMAP.md` four-column delivery table contract (unique ordered milestones, `Complete` → exactly one `Current` → `Planned`).
@@ -102,21 +102,21 @@ Only invariants that apply to *every* turn belong in `rules/AGENTS.md`:
   - Board hygiene: search existing issues before creating new ones; use `P0`/`P1`/`P2` priorities and `Decision` / `Engineering` title prefixes; move cards through `Backlog → Ready → In Progress → Verification → Done`; close issues with committed revision-specific evidence.
   - **Tool adaptation:** If the repo provides a project CLI (e.g., `tools/project/cli.mjs`), run `--check` / `--dry-run` / `--apply`. Otherwise use `gh issue`, `gh api`, and `gh project` with dry-run previews and post-write verification.
 
-### 5.3 `implement-change`
+### 5.3 `dev-implement`
 - **When to activate:** Starting feature implementation, fixing a bug, or refactoring existing code.
 - **Core workflow:**
   - **Vertical slices & YAGNI:** Build the narrowest end-to-end path through real callers and storage; test the riskiest assumption with a short reversible experiment before expanding architecture.
   - **Mandatory DbC + TDD loop:** Define or amend contracts first; write a failing acceptance/unit example and record red evidence before implementing; implement the smallest coherent passing change, then refactor while green.
   - **Refactors & doc-only edits:** Start pure refactors with passing characterization tests; validate links, schemas, and examples for doc-only changes without fabricating failures.
 
-### 5.4 `verify-change`
+### 5.4 `dev-verify`
 - **When to activate:** Selecting verification methods, running final pre-handoff checks, checking changed-code coverage gates, or handling test/gate exceptions.
 - **Core workflow:**
   - **Verification matrix:** Match test methods to guarantee types (unit + property tests for pure domain rules, mutation testing for critical logic, disposable DB/HTTP conformance for persistence/APIs, browser/UI checks for rendering, optional formal proofs for bounded critical algorithms).
   - **Coverage & honesty:** Enforce changed-code coverage minimums (defaulting to repo-defined targets or sensible defaults in `references/verification-matrix.md`), never alter denominators to pass, and disclose any unmeasured gates explicitly.
   - **Exceptions:** Require explicit maintainer approval for any deviation, recorded with scope, rationale, mitigation, and review trigger.
 
-### 5.5 `doc-review`
+### 5.5 `dev-doc-review`
 - **When to activate:** Writing or reviewing inline source documentation (Rustdoc, TSDoc, docstrings) or repository Markdown documentation (`README.md`, guides, architecture docs, ADRs), or running doc build/link checks.
 - **Core workflow:**
   - **Shared review discipline:** Read as a new contributor; define domain terms on first use; distinguish current behavior from planned behavior; verify claims against the actual implementation and failure paths; review **meaning and completeness** separately from automated structure/link checks.
@@ -124,14 +124,14 @@ Only invariants that apply to *every* turn belong in `rules/AGENTS.md`:
   - **Repository Markdown & ADRs:** Check that guides, examples, commands, and diagrams match the working tree; verify internal links and decision-record accuracy without fabricating test failures on doc-only edits.
   - **Tool adaptation:** Run `bash tools/docs/check.sh` if present; otherwise run the repo's native doc build (`cargo doc --no-deps`, `typedoc`, `pdoc`/`sphinx`, `go doc`, etc.) with warnings treated as errors where supported.
 
-### 5.6 `spec`
+### 5.6 `dev-spec`
 - **When to activate:** Authoring or reviewing formal requirements (`REQ-*`), behavioral contracts (`PRE`/`POST`/`INV`/`ERR`), traceability annotations (`@implements`, `@verifies`), or lifecycle transitions (`draft → approved → active → deprecated/retired`).
 - **Core workflow:**
   - Paired requirement (`REQ-DOMAIN-NNN.md` with numbered `B-01` obligations and concrete Given/When/Then examples) and contract (`DOMAIN-TOPIC-NNN.yaml` with local clause IDs and traces).
   - Explicit maintainer agreement required before approval or semantic changes; open decisions forbidden in `approved`/`active` records; never demote records to evade failing checks.
   - **Tool adaptation:** If `tools/contracts` exists in the repo, run its `check`, `test`, and `report | diff - TRACEABILITY.md` gates. In repos without the validator, still apply the templates and review discipline cleanly.
 
-### 5.7 `bootstrap-repo`
+### 5.7 `dev-bootstrap`
 - **When to activate:** Setting up a new repository or onboarding an existing repository onto `dev-plugin`.
 - **Core workflow:**
   - Inspect the target repo (VCS, language/stack, existing docs, GitHub remote).
@@ -172,22 +172,23 @@ Projects adopting this workflow may also use executable Node/shell tooling (`too
 
 1. **Phase 1 — Foundation & Core Daily Skills**
    - `plugin.json`, `README.md`, thin `rules/AGENTS.md`
-   - `github-pr`, `implement-change`, and `verify-change`
+   - `dev-pr`, `dev-implement`, and `dev-verify`
    - Local install test in Antigravity (verify plugin discovery and skill activation)
 2. **Phase 2 — Tracking & Documentation Skills**
-   - `github-tracking` + `doc-review`
+   - `dev-track` + `dev-doc-review`
 3. **Phase 3 — Formal Specs & Repo Bootstrapping**
-   - `spec` + `bootstrap-repo` (with starter templates)
+   - `dev-spec` + `dev-bootstrap` (with starter templates)
 4. **Phase 4 — Dogfooding & Validation**
-   - Run `bootstrap-repo` on a fresh scratch repo to verify end-to-end onboarding.
+   - Run `dev-bootstrap` on a fresh scratch repo to verify end-to-end onboarding.
    - Optionally migrate an existing repository to a slimmed-down `AGENTS.md` to confirm zero regression in workflow behavior.
 
 ---
 
 ## 9. Resolved Decisions
 
-1. **Scope of `dev-plugin`:** Keep `spec` inside `dev-plugin` (not a separate plugin).
-2. **VCS assumptions in `github-pr`:** Default to colocated JJ + Git, with a plain-Git fallback when `.jj/` is absent.
-3. **PR review skill overlap:** `github-pr` replaces the standalone global `github-pr-review` skill (absorbing its inline review, re-verification, and thread-resolution mechanics).
-4. **Language scope in `doc-review`:** Generalize inline source doc conventions and templates across languages (Rustdoc, TSDoc, Python, Go, etc.).
+1. **Scope of `dev-plugin`:** Keep `dev-spec` inside `dev-plugin` (not a separate plugin).
+2. **VCS assumptions in `dev-pr`:** Default to colocated JJ + Git, with a plain-Git fallback when `.jj/` is absent.
+3. **PR review skill overlap:** `dev-pr` replaces the standalone global `github-pr-review` skill (absorbing its inline review, re-verification, and thread-resolution mechanics).
+4. **Language scope in `dev-doc-review`:** Generalize inline source doc conventions and templates across languages (Rustdoc, TSDoc, Python, Go, etc.).
 5. **Repo remote:** Publish to GitHub at `https://github.com/efuquen/dev-plugin` and pre-fill `repository` and `author` metadata in `plugin.json`.
+6. **Skill naming:** Prefix all skills with `dev-` using short action names (`dev-pr`, `dev-track`, `dev-implement`, `dev-verify`, `dev-doc-review`, `dev-spec`, `dev-bootstrap`) to avoid cross-plugin collisions and group them cleanly under `/dev-`.

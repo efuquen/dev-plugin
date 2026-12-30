@@ -6,13 +6,13 @@ A portable, zero-dependency AI coding agent plugin that packages a disciplined s
 
 - **Always-on rules** (`rules/AGENTS.md`): Core safety boundaries, honest status vocabulary, quota-efficient execution, and a skill router.
 - **Skills** (`skills/`):
-  - `github-pr` — Colocated JJ + Git (with plain-Git fallback) commits, bookmarks, PR lifecycle, CI monitoring, inline reviews, and thread resolution.
-  - `github-tracking` — `ROADMAP.md` delivery table contract, increment planning & trials, GitHub issues/milestones, and project board hygiene.
-  - `implement-change` — Vertical slices, riskiest-assumption-first experiments, Design by Contract, and red/green/refactor TDD.
-  - `verify-change` — Verification strategy matrix, changed-code coverage gates, and exception governance.
-  - `doc-review` — Contract-oriented inline source documentation (Rust, TypeScript, Python, Go, etc.) and repository Markdown/ADR review.
-  - `spec` — Requirements (`REQ-*`), Given/When/Then acceptance examples, behavioral contracts (`PRE`/`POST`/`INV`/`ERR`), lifecycle rules, and traceability.
-  - `bootstrap-repo` — Scaffolds a new or existing repository with a slim `AGENTS.md`, `CONTRIBUTING.md`, `ROADMAP.md`, and issue templates.
+  - `dev-pr` — Colocated JJ + Git (with plain-Git fallback) commits, bookmarks, PR lifecycle, CI monitoring, inline reviews, and thread resolution.
+  - `dev-track` — `ROADMAP.md` delivery table contract, increment planning & trials, GitHub issues/milestones, and project board hygiene.
+  - `dev-implement` — Vertical slices, riskiest-assumption-first experiments, Design by Contract, and red/green/refactor TDD.
+  - `dev-verify` — Verification strategy matrix, changed-code coverage gates, and exception governance.
+  - `dev-doc-review` — Contract-oriented inline source documentation (Rust, TypeScript, Python, Go, etc.) and repository Markdown/ADR review.
+  - `dev-spec` — Requirements (`REQ-*`), Given/When/Then acceptance examples, behavioral contracts (`PRE`/`POST`/`INV`/`ERR`), lifecycle rules, and traceability.
+  - `dev-bootstrap` — Scaffolds a new or existing repository with a slim `AGENTS.md`, `CONTRIBUTING.md`, `ROADMAP.md`, and issue templates.
 
 Every skill works out of the box with standard CLIs (`jj`, `git`, `gh`, `cargo`, `pnpm`, etc.) and automatically delegates to repo-local tooling (`tools/project`, `tools/contracts`, `tools/docs`, `justfile`) when present.
 

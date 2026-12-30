@@ -1,5 +1,5 @@
 ---
-name: spec
+name: dev-spec
 description: >-
   Author and review behavioral requirements (REQ-*), Given/When/Then acceptance
   examples, Design-by-Contract YAML specifications (PRE/POST/INV/ERR),
@@ -81,4 +81,4 @@ If the repository includes a contract validator (e.g., `tools/contracts`):
    diff, and re-run verification.
 3. Remember: a passing registry check proves **link integrity**, not that tests
    ran or assertions are sufficient—run application tests separately via
-   `verify-change`.
+   `dev-verify`.
