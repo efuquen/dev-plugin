@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Validate plugin manifest, skills, and logo
+        run: |
+          python3 -c '
+          import json, pathlib, re, xml.etree.ElementTree as ET
+          root = pathlib.Path(".")
+          manifest = json.loads((root / "plugin.json").read_text())
+          assert manifest["name"] == "dev-plugin"
+          if "logo" in manifest:
+              svg = ET.parse(root / manifest["logo"]).getroot()
+              assert svg.attrib.get("viewBox") == "0 0 128 128"
+          skills = sorted((root / "skills").glob("*/SKILL.md"))
+          assert len(skills) == 7, f"expected 7 skills, got {len(skills)}"
+          for s in skills:
+              m = re.match(r"^---\nname:\s*([a-z0-9-]+)\ndescription:", s.read_text())
+              assert m and m.group(1) == s.parent.name, f"bad frontmatter in {s}"
+          print(f"OK: manifest and {len(skills)} skills valid")
+          '
+
+      - name: Install dev-spec validator dependencies
+        working-directory: skills/dev-spec/scripts
+        run: npm ci
+
+      - name: Test dev-spec validator and verify reproducible bundle
+        working-directory: skills/dev-spec/scripts
+        run: npm run verify
+
+      - name: Test dev-track roadmap validator
+        run: >-
+          node --test --experimental-test-coverage
+          --test-coverage-include=skills/dev-track/scripts/validate-roadmap.mjs
+          --test-coverage-lines=95 --test-coverage-branches=90
+          skills/dev-track/scripts/validate-roadmap.test.mjs
+
+      - name: Check git diff formatting
+        run: git diff --check
