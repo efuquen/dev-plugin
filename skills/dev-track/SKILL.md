@@ -53,15 +53,21 @@ See [roadmap-contract.md](./references/roadmap-contract.md) for the four-column
 
 ## 3. Programmatic Updates & Verification
 
-1. **Prefer repo-local automation first:** If the repository provides a project
+1. **Validate `ROADMAP.md` offline:** Run the bundled zero-dependency roadmap
+   validator at [scripts/validate-roadmap.mjs](./scripts/validate-roadmap.mjs):
+   ```sh
+   node <path-to-dev-track>/scripts/validate-roadmap.mjs ROADMAP.md
+   ```
+   (Pass `--repo owner/repo` to pin the expected GitHub repository slug.)
+2. **Prefer repo-local automation first:** If the repository provides a project
    CLI (such as `tools/project/cli.mjs`), run its read-only check (`--check`),
    preview mutations (`--dry-run`), apply only reviewed changes (`--apply`),
    and verify convergence afterward.
-2. **Fallback to `gh` CLI:** When no repo-local CLI exists, use `gh issue`,
+3. **Fallback to `gh` CLI:** When no repo-local CLI exists, use `gh issue`,
    `gh api`, and `gh project` (previewing writes and verifying live state after
    each mutation). Request CLI authentication if missing rather than falling
    back to manual browser administration.
-3. **Offline / restricted fallback:** If GitHub access is unavailable or
+4. **Offline / restricted fallback:** If GitHub access is unavailable or
    restricted, record the pending tracker updates locally and disclose them at
    handoff.
 

@@ -15,6 +15,24 @@ This skill works in lightweight repositories (using standalone requirement and
 contract files) as well as repositories with an automated contract validator
 and `TRACEABILITY.md`.
 
+## Required repository layout
+
+Create and review records under these repository-relative roots. The filename
+must match the record ID. Optional domain subdirectories stay under the same root.
+
+| Record | Destination | Example |
+| --- | --- | --- |
+| User outcome and acceptance examples | `specifications/requirements/` | `REQ-AUTH-001.md` |
+| Behavioral clauses and traces | `specifications/contracts/` | `AUTH-TOKEN-001.yaml` |
+
+Never put either kind directly in `specifications/` or mix them in one directory.
+Keep generated schemas and templates outside both record trees. Use the
+resource files below as authoring templates only.
+
+When migrating, inventory existing records and check destinations for collisions.
+Preserve IDs, versions, lifecycle status and traces. Update links, tooling and
+generated reports. Flag conflicting records for resolution without overwriting either.
+
 ## 1. Authoring Requirements (`REQ-DOMAIN-NNN.md`)
 
 Start from [resources/requirement.md](./resources/requirement.md).
@@ -72,13 +90,55 @@ implementation and tests:
 // @verifies AUTH-TOKEN-001/POST-01 unit
 ```
 
-If the repository includes a contract validator (e.g., `tools/contracts`):
-1. Run `pnpm --dir tools/contracts check`, `pnpm --dir tools/contracts test`,
-   and `pnpm --dir tools/contracts --silent report | diff - TRACEABILITY.md`
-   (or `pnpm --dir tools/contracts verify`).
-2. If the diff is stale and reflects intended changes, regenerate with
-   `pnpm --dir tools/contracts --silent report > TRACEABILITY.md`, review the
-   diff, and re-run verification.
+### Check placement before validation
+
+Run this check from the project root before handoff, even if a registry check
+passes. A registry that scans only the two roots can miss misplaced records.
+Any listed path fails the layout check. Fix it and rerun both checks.
+
+```sh
+(
+  set -e
+  test -d specifications/requirements
+  test -d specifications/contracts
+  misplaced=$(find specifications -type f \( \
+    \( -name 'REQ-*.md' ! -path 'specifications/requirements/*' \) -o \
+    \( -name '*-*-[0-9][0-9][0-9].yaml' ! -path 'specifications/contracts/*' \) -o \
+    \( -path 'specifications/requirements/*' ! -name 'REQ-*.md' ! -name '.*' \) -o \
+    \( -path 'specifications/contracts/*' ! -name '*.yaml' ! -name '.*' \) \
+  \))
+  if [ -n "$misplaced" ]; then
+    printf '%s\n' "$misplaced" >&2
+    exit 1
+  fi
+)
+```
+
+### Running the bundled validator
+
+This skill ships with a zero-install, self-contained Node validator at
+[scripts/dist/cli.cjs](./scripts/dist/cli.cjs) (source and schemas in
+`./scripts/`). Run it from any repository root containing `specifications/`:
+
+```sh
+# Validate schemas, IDs, lifecycle rules, and @implements/@verifies links
+node <path-to-dev-spec>/scripts/dist/cli.cjs --root .
+
+# Generate or refresh TRACEABILITY.md (never hand-edit TRACEABILITY.md)
+node <path-to-dev-spec>/scripts/dist/cli.cjs --root . --report > TRACEABILITY.md
+
+# Check TRACEABILITY.md freshness without modifying files
+node <path-to-dev-spec>/scripts/dist/cli.cjs --root . --check-report < TRACEABILITY.md
+
+# Emit validated records as JSON
+node <path-to-dev-spec>/scripts/dist/cli.cjs --root . --records
+```
+
+1. If the target repository provides its own contract validator (such as
+   `tools/contracts`), prefer the repository's configured command; otherwise
+   run the bundled `scripts/dist/cli.cjs` directly.
+2. If `--check-report` fails because `TRACEABILITY.md` is stale, regenerate it
+   with `--report`, review the diff, and re-run `--check-report`.
 3. Remember: a passing registry check proves **link integrity**, not that tests
    ran or assertions are sufficient—run application tests separately via
    `dev-verify`.

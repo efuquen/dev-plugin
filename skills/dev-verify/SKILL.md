@@ -33,9 +33,10 @@ Detect and run the repository's own verification entrypoints first:
 2. Run affected language/component test suites (e.g., `cargo test`, `pnpm test`,
    `pytest`, `go test`) and linters/typecheckers.
 3. If the repo has specialized gates, run them when affected files changed:
-   - Contract registry: `pnpm --dir tools/contracts verify` (or `check`, `test`,
-     and `report | diff - TRACEABILITY.md`).
-   - Source docs: `bash tools/docs/check.sh`.
+   - Specifications / contracts: run the repo's contract validator if present, or
+     `dev-spec`'s bundled validator (`dist/cli.cjs --root .` and `--check-report < TRACEABILITY.md`).
+   - Roadmap: run `dev-track`'s bundled `validate-roadmap.mjs` when `ROADMAP.md` changed.
+   - Source docs: run `bash tools/docs/check.sh` if present, or native doc checks (`dev-doc-review`).
    - API clients / schemas: regenerate and verify a second generation is
      byte-for-byte identical.
    - Migrations: test against both a fresh and an upgraded disposable database.
