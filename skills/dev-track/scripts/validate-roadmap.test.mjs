@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
@@ -114,6 +114,17 @@ test("CLI validates file on disk and rejects invalid flags", () => {
     const fail = spawnSync(process.execPath, [CLI_PATH, "--bad"], { cwd: dir, encoding: "utf8" });
     assert.equal(fail.status, 1);
     assert.match(fail.stderr, /Usage:/);
+
+    const spaceDir = join(dir, "space dir");
+    mkdirSync(spaceDir);
+    const spacedScript = join(spaceDir, "validate-roadmap.mjs");
+    copyFileSync(CLI_PATH, spacedScript);
+    const missingFromSpaceDir = spawnSync(process.execPath, [spacedScript], {
+      cwd: spaceDir,
+      encoding: "utf8",
+    });
+    assert.equal(missingFromSpaceDir.status, 1);
+    assert.match(missingFromSpaceDir.stderr, /ENOENT/);
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

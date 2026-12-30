@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { readFileSync, realpathSync } from "node:fs";
 import { resolve } from "node:path";
+import { pathToFileURL } from "node:url";
 
 const ROW_RE =
   /^\| \[(\d+(?:\.\d+){1,2})\]\(https:\/\/github\.com\/([A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+)\/milestone\/([1-9]\d*)\) \| ([^|]+) \| (Complete|Current|Planned) \| \[#([1-9]\d*)\]\(https:\/\/github\.com\/\2\/issues\/\6\) \|$/;
@@ -140,7 +141,7 @@ export function runCli(argv, options = {}) {
 }
 
 /* c8 ignore start */
-if (import.meta.url === "file://" + resolve(process.argv[1] ?? "")) {
+if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(resolve(process.argv[1]))).href) {
   try {
     console.log(runCli(process.argv.slice(2)));
   } catch (error) {

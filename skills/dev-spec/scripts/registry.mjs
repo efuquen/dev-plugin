@@ -123,17 +123,16 @@ function references(records, item) {
 }
 
 function annotations(records, file, source) {
-  for (const [i, line] of source.split("\n").entries()) {
+  for (const [i, line] of source.split(/\r?\n/).entries()) {
     const match = line.match(
       /^\s*(?:\/\/\/?|\/\*\*?|\*|#)\s*@(implements|verifies)\b(.*)$/,
     );
     if (!match) continue;
     const where = file + "#L" + (i + 1);
     const impl = match[1] === "implements";
-    const fields = match[2]
-      .replace(/\*\/\s*$/, "")
-      .trim()
-      .split(/\s+/);
+    const raw = match[2].replace(/\*\/\s*$/, "").trim();
+    if (impl && /^\{[^}]+\}/.test(raw)) continue;
+    const fields = raw.split(/\s+/);
     const [id, clause, ...extra] = fields[0].split("/");
     const method = fields[1];
     ensure(

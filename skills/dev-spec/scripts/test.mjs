@@ -104,6 +104,49 @@ test("valid active requirement and contract render deterministic traceability ma
   assert.equal(records.size, 2);
 });
 
+test("LF and CRLF source fixtures produce identical traceability links", () => {
+  const lf = validate({
+    "specifications/requirements/auth/REQ-AUTH-001.md": makeReq(),
+    "specifications/contracts/auth/AUTH-TOKEN-001.yaml": makeContract(),
+    "src/auth.rs": "// @implements AUTH-TOKEN-001\npub fn issue() {}\n",
+    "tests/auth.rs": "// @verifies AUTH-TOKEN-001/POST-01 unit\nfn test_issue() {}\n",
+  });
+  const crlf = validate({
+    "specifications/requirements/auth/REQ-AUTH-001.md": makeReq(),
+    "specifications/contracts/auth/AUTH-TOKEN-001.yaml": makeContract(),
+    "src/auth.rs": "// @implements AUTH-TOKEN-001\r\npub fn issue() {}\r\n",
+    "tests/auth.rs": "// @verifies AUTH-TOKEN-001/POST-01 unit\r\nfn test_issue() {}\r\n",
+  });
+  assert.equal(crlf, lf);
+});
+
+test("ignores JSDoc @implements type expressions while rejecting unknown contracts", () => {
+  const md = validate({
+    "specifications/requirements/auth/REQ-AUTH-001.md": makeReq(),
+    "specifications/contracts/auth/AUTH-TOKEN-001.yaml": makeContract(),
+    "src/auth.js": [
+      "/**",
+      " * @implements {EventListenerObject}",
+      " */",
+      "// @implements AUTH-TOKEN-001",
+      "export class Handler {}",
+    ].join("\n"),
+    "tests/auth.js": "// @verifies AUTH-TOKEN-001/POST-01 unit\n",
+  });
+  assert.match(md, /Implementation \[src\/auth\.js#L4\]\(src\/auth\.js#L4\)/);
+
+  assert.throws(
+    () =>
+      validate({
+        "specifications/requirements/auth/REQ-AUTH-001.md": makeReq(),
+        "specifications/contracts/auth/AUTH-TOKEN-001.yaml": makeContract(),
+        "src/bad.js": "// @implements UNKNOWN-001\n",
+        "tests/auth.js": "// @verifies AUTH-TOKEN-001/POST-01 unit\n",
+      }),
+    /unknown contract UNKNOWN-001/,
+  );
+});
+
 test("supports draft gaps, open decisions, dependencies, and deprecated records", () => {
   const files = {
     "specifications/requirements/auth/REQ-AUTH-001.md": makeReq({
