@@ -1,6 +1,8 @@
 # Where a document belongs
 
-For a requested file, honor the user's path and project rules. Otherwise
+For explicit standardization, follow [dev-bootstrap adoption](../../dev-bootstrap/references/adoption-workflow.md)
+and use the defaults below for in-scope moves. For an ordinary edit or initialization,
+preserve existing paths. For a requested file, honor the user's path and project rules. Otherwise
 follow the README, contributor guide and existing links to find the owner of
 the topic. Update it in place, including an established root PRD.md or
 DESIGN.md. If two files claim authority, identify the conflict before editing.

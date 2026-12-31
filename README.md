@@ -50,7 +50,7 @@ document that owns the explanation. Exploration stays in chat by default.
 - [`dev-verify`](skills/dev-verify/SKILL.md) selects checks, measures changed-code coverage and records exceptions.
 - [`dev-pr`](skills/dev-pr/SKILL.md) handles JJ and Git commits, GitHub pull requests, CI and review threads.
 - [`dev-doc-review`](skills/dev-doc-review/SKILL.md) checks source docs, Markdown, decision records and diagrams.
-- [`dev-bootstrap`](skills/dev-bootstrap/SKILL.md) sets up project instructions, contributor guidance, roadmaps and issue templates.
+- [`dev-bootstrap`](skills/dev-bootstrap/SKILL.md) initializes missing conventions, audits existing repositories and migrates selected artifacts.
 
 The bundled spec and roadmap validators run with Node.js. Skills prefer
 repository tooling when available.
@@ -67,6 +67,23 @@ generated `TRACEABILITY.md` at the root when used. Group large registries
 by domain under `specifications/requirements/` and `specifications/contracts/`.
 See the [document layout](skills/dev-doc-review/references/document-layout.md)
 for placement, examples and when to split a document.
+
+## Bring an existing project into the workflow
+
+Use plain language or prefix the request with `$dev` or `$dev-bootstrap`
+in Codex. The requested outcome determines the mode.
+
+| Mode | Example | Effect |
+| --- | --- | --- |
+| Initialize | “Bootstrap this repo with our existing conventions.” | Fill gaps in project instructions, contributor guidance, roadmap and spec directories. Keep existing document locations. |
+| Audit | “Audit our repo against dev-plugin and propose a migration plan.” | Return findings, risk and proposed moves in chat. No writes or project scripts. |
+| Adopt | “Migrate our product and design docs to dev-plugin conventions. Fix links and CI paths.” | Apply scoped structural moves and verify the result. Leave unrelated areas alone. |
+
+For example, an ordinary edit to a root `PRD.md` stays there. Adopting the
+default layout moves it to `docs/PRD.md` and updates references. If both files
+already exist, the agent flags the conflict and leaves the pair untouched.
+Adoption preserves specification IDs and semantics. Review proposed merges
+or retirements separately.
 
 ## Installation
 

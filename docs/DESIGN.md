@@ -75,7 +75,8 @@ dev-plugin/
     │       ├── requirement.md         # Starter REQ-DOMAIN-NNN template
     │       └── contract.yaml          # Starter DOMAIN-TOPIC-NNN template
     └── dev-bootstrap/
-        ├── SKILL.md                   # Scaffolds a new/existing repo to adopt dev-plugin
+        ├── SKILL.md                   # Initialize, audit or adopt
+        ├── references/                # Inventory, migration and validation
         └── resources/
             ├── AGENTS.md.tmpl         # Thin project-specific AGENTS.md template
             ├── CONTRIBUTING.md.tmpl   # Starter contributor & verification guide
@@ -148,12 +149,31 @@ Only invariants that apply to *every* turn belong in `rules/AGENTS.md`:
   - **Tool adaptation:** If `tools/contracts` exists in the repo, run its `check`, `test`, and `report | diff - TRACEABILITY.md` gates. In repos without the validator, still apply the templates and review discipline cleanly.
 
 ### 3.7 `dev-bootstrap`
-- **When to activate:** Setting up a new repository or onboarding an existing repository onto `dev-plugin`.
-- **Core workflow:**
-  - Inspect the target repo (VCS, language/stack, existing docs, GitHub remote).
-  - Optionally initialize colocated JJ + Git (`jj git init --colocate`).
-  - Generate a thin, project-specific `AGENTS.md` (stack, commands, domain constraints, local pointers) without duplicating `dev-plugin` rules.
-  - Create both record directories without sample records. Adapt contributor guidance, roadmap and issue templates to local conventions.
+
+The [bootstrap skill](../skills/dev-bootstrap/SKILL.md) dispatches by intent.
+Initialization scaffolds workflow files only. An explanation stays in chat. An ambiguous request to reorganize an existing
+repository starts with read-only assessment if permission to edit is unclear.
+
+```mermaid
+flowchart TD
+    A{Requested outcome} -->|Initialize| B[Fill missing essentials in place]
+    A -->|Audit| C[Inspect files and report in chat]
+    A -->|Adopt| D[Inventory and capture baseline]
+    D --> E{Safe destination?}
+    E -->|Yes| F[Move artifact and update consumers]
+    E -->|No| G[Preserve conflicting files and report]
+    B --> H[Verify affected areas]
+    F --> H
+```
+
+Audit uses the [inventory checklist](../skills/dev-bootstrap/references/repository-audit.md)
+without running project code. Adoption reuses that inventory, groups changes
+by dependency and checks each destination before writing. The
+[migration workflow](../skills/dev-bootstrap/references/adoption-workflow.md)
+separates file moves from semantic decisions. The
+[validation guide](../skills/dev-bootstrap/references/migration-validation.md)
+compares discovered records with the filesystem inventory so a validator
+that ignored legacy files cannot silently drop them.
 
 ---
 
@@ -168,7 +188,7 @@ Projects adopting this workflow may also use executable Node/shell tooling (`too
 
 ## 5. Adoption
 
-Follow the [installation guide](../README.md) for host-specific setup. When adopting the plugin in an existing project, preserve local conventions and record project-specific differences in AGENTS.md.
+Follow the [installation guide](../README.md) for host-specific setup. Keep local safeguards and document project-specific exceptions in AGENTS.md. Explicit adoption can replace in-scope path conventions.
 
 ---
 

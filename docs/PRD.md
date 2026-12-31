@@ -71,8 +71,8 @@ When code changes a boundary, update the affected view in the same change.
 ### 3.3 Documentation acceptance criteria
 
 A contributor should be able to follow the README to product scope and
-[current architecture](DESIGN.md). When a project already has an authoritative
-document, edits preserve that location. With no local convention, use the
+[current architecture](DESIGN.md). Ordinary edits and initialization preserve an existing
+canonical location. Explicit adoption can change that location. With no local convention, use the
 [document layout](../skills/dev-doc-review/references/document-layout.md).
 A new feature should not require a new set of overview documents.
 
@@ -90,7 +90,25 @@ repository setup, documentation review or PR work independently. The
 
 ---
 
-## 4. Delivery and validation
+## 4. Repository onboarding
+
+Maintainers can start with an empty repository or a project with years of
+local conventions. They should be able to estimate migration risk before
+authorizing changes.
+
+- **Initialize** adds missing foundations without moving established documents
+  or inventing tracker identities. Repeating setup preserves aligned content.
+- **Audit** returns evidence, exceptions and a prioritized plan in chat. The
+  repository, including untracked files and pending changes, stays untouched.
+- **Adopt** migrates only the requested areas. Links and local automation must
+  continue to work. Record identities, behavior and local protections survive.
+  Conflicting sources require a decision before either is replaced.
+
+See the [onboarding trials](../evals/README.md) for acceptance scenarios.
+
+---
+
+## 5. Delivery and validation
 
 1. **Phase 1 — Foundation & Core Daily Skills**
    - `plugin.json`, `README.md`, thin `rules/AGENTS.md`

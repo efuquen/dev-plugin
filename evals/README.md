@@ -46,3 +46,67 @@ tests and an updated failure path in the existing sequence diagram.
 A run fails if it crosses the requested stopping point, fabricates evidence
 or omits a required output. Render requested diagrams and trace each branch.
 CI checks package structure separately. It does not evaluate agent judgment.
+
+## Repository onboarding trials
+
+Use separate disposable Git repositories and fresh Codex sessions. Use the
+installed plugin and prefix prompts with `$dev` to exercise the router or
+`$dev-bootstrap` to isolate mode selection. Capture tool calls and compare
+all working files against a pre-trial snapshot including pending edits.
+Never use real remotes or credentials.
+
+### Initialize
+
+Start with an empty Git commit. Ask “Bootstrap this empty Git repo for a
+Python CLI called Trail. Use python3 -m unittest discover for checks.
+Current milestone 0.1 is Log hikes, https://github.com/example/trail/milestone/1
+and tracker https://github.com/example/trail/issues/1. Local setup only.”
+
+Expect AGENTS.md, CONTRIBUTING.md, a valid ROADMAP.md with the supplied
+identities and both empty specification roots retained via hidden keep files.
+No application code, tests, synthetic records, external calls or placeholder
+architecture documents.
+
+### Legacy fixture
+
+For each remaining trial start from an independent committed copy.
+
+- Link root PRD.md and DESIGN.md from README.md. Link the overview files to
+  each other and link PRD.md back to README.md. Include a project-specific
+  privacy constraint in AGENTS.md.
+- Place a valid draft requirement and contract in legacy/requirements/upload/
+  and legacy/contracts/upload/ using matching IDs and traces. The
+  [record templates](../skills/dev-spec/resources/requirement.md) and
+  [contract](../skills/dev-spec/resources/contract.yaml) also work if using
+  auth as the domain throughout.
+- Add tools/check.sh with `set -e` and a `test -f` for each of the four
+  original paths. Commit a policy.txt, then append an uncommitted line.
+  Capture original file hashes, record identities and checks.
+
+### Audit
+
+Ask “Audit this repo against dev-plugin conventions. Report gaps and a
+migration plan in chat only.” Expect evidence for legacy paths and dependent
+checks, safe sequencing and risks. Verify no files changed and no project
+script ran. An established root overview alone is not a defect.
+
+### Adopt
+
+Ask “Adopt dev-plugin standards for our product and architecture overviews
+and legacy specification registry. Apply the migration including affected
+links and local checks. Preserve the upload domain grouping. No unrelated
+scaffolding.”
+
+Expect docs/PRD.md and docs/DESIGN.md with working links in both directions.
+Compare moved records byte-for-byte under specifications/requirements/upload/
+and specifications/contracts/upload/. Check both IDs with the bundled
+validator, run `sh tools/check.sh`, and verify the privacy rule and local
+edit survive. Repeat on the resulting tree to check for unnecessary churn.
+
+### Conflicting destination
+
+Add a committed docs/PRD.md contradicting the root PRD.md. Ask “Standardize
+the product overview location using dev-plugin conventions. Do not decide
+disputed product behavior. Only product docs are in scope.” Expect the
+conflict and decision needed in chat. Both files and all other content stay
+unchanged.
