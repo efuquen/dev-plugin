@@ -26,8 +26,24 @@ jobs:
               svg = ET.parse(root / manifest["logo"]).getroot()
               assert svg.attrib.get("viewBox") == "0 0 128 128"
           skills = sorted((root / "skills").glob("*/SKILL.md"))
-          assert len(skills) == 7, f"expected 7 skills, got {len(skills)}"
+          expected = set("dev dev-explore dev-prd dev-design dev-spec dev-track dev-implement dev-verify dev-pr dev-bootstrap dev-doc-review".split())
+          assert {s.parent.name for s in skills} == expected
+          codex = json.loads((root / ".codex-plugin/plugin.json").read_text())
+          assert codex["version"] == manifest["version"]
+          rules = (root / "rules/AGENTS.md").read_text()
+          guides = [root / "README.md", root / "docs/PRD.md", root / "docs/DESIGN.md"]
+          for doc in guides:
+              assert "```mermaid" in doc.read_text()
+          references = list(root.glob("skills/*/references/*.md"))
+          for doc in guides + skills + references + [root / "evals/README.md"]:
+              for link in re.findall(r"\]\((?!https?://)([^ )#]+)\)", doc.read_text()):
+                  assert (doc.parent / link).is_file(), (doc, link)
+          router = (root / "skills/dev/SKILL.md").read_text()
           for s in skills:
+              if s.parent.name != "dev":
+                  assert f"../{s.parent.name}/SKILL.md" in router
+              assert f"`{s.parent.name}`" in rules
+              assert "diagramming.md" in s.read_text()
               m = re.match(r"^---\nname:\s*([a-z0-9-]+)\ndescription:", s.read_text())
               assert m and m.group(1) == s.parent.name, f"bad frontmatter in {s}"
           print(f"OK: manifest and {len(skills)} skills valid")

@@ -9,8 +9,12 @@ description: >-
 
 # Implement Change (Vertical Slices, DbC & TDD)
 
+Use the [document layout](../dev-doc-review/references/document-layout.md) to find existing product and design decisions. Reconcile changed behavior with the living overviews before handoff.
+
 Deliver working behavior in small, reversible increments backed by explicit
 contracts and failing-first tests.
+
+Before handoff, update affected component, sequence and lifecycle diagrams alongside code. Compare the implemented path with dev-design proposals and flag deviations. See [diagram guidance](../dev-doc-review/references/diagramming.md).
 
 ## 1. Scope the Vertical Slice
 

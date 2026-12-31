@@ -4,15 +4,19 @@ description: >-
   Write and review contract-oriented inline source documentation (Rustdoc,
   TSDoc, Python docstrings, Go doc comments) and repository Markdown/ADR
   documentation, and run documentation build and link checks. Use whenever
-  authoring or reviewing code docs, READMEs, guides, architecture docs, or
+  documenting existing systems with diagrams or reviewing READMEs, guides or
   decision records.
 ---
 
 # Documentation Writing & Review
 
+Use the [document layout](./references/document-layout.md) to locate the authoritative source and review navigation before adding files.
+
 Write and review documentation for a contributor who knows the language but is
 new to the feature. Read rendered documentation in the order a caller
 encounters it.
+
+When explaining an existing system, trace real boundaries before drawing. Check for missing views as well as stale diagrams. Use dev-design for decisions that change the architecture. See [diagram guidance](./references/diagramming.md).
 
 ## 1. Shared Review Discipline
 

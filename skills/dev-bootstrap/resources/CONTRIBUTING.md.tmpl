@@ -11,12 +11,21 @@ the `dev-plugin` workflow skills.
 <install dependencies>
 ```
 
+## Documentation
+
+Keep product outcomes in `docs/PRD.md` and the current architecture in
+`docs/DESIGN.md`. Link focused work under `docs/product/` or `docs/designs/`
+from the corresponding overview. Use `docs/rfcs/` for proposals and
+`docs/adr/` for decisions. Create documents as needed and update links
+and diagrams alongside behavior.
+
 ## Specification layout
 
 Keep acceptance examples with the outcome in
 `specifications/requirements/REQ-<DOMAIN>-<NNN>.md`. Define behavioral clauses
 in `specifications/contracts/<DOMAIN>-<TOPIC>-<NNN>.yaml` and trace them to
-requirement IDs. Follow `dev-spec` to check placement and validate the records.
+requirement IDs. Reuse records for related examples and clauses. Group large
+collections by domain under each root, keeping one ID per file. Follow `dev-spec` to check placement and validate the records.
 
 ## Verification
 

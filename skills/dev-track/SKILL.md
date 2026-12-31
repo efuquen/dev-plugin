@@ -13,6 +13,8 @@ Keep `ROADMAP.md`, GitHub milestones, issues, and project boards synchronized
 as lightweight, truthful records of delivery. A planned milestone or closed
 issue never substitutes for requirement approval or executed verification.
 
+Derive increments from agreed outcomes, design dependencies and requirement IDs. For parallel work, show prerequisite arrows in linked planning notes outside the validated roadmap table. See [diagram guidance](../dev-doc-review/references/diagramming.md).
+
 ## 1. Plan & Review Increments
 
 1. **Plan the first demonstration:** For each feature milestone, define the

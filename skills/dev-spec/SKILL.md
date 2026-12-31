@@ -4,16 +4,20 @@ description: >-
   Author and review behavioral requirements (REQ-*), Given/When/Then acceptance
   examples, Design-by-Contract YAML specifications (PRE/POST/INV/ERR),
   lifecycle transitions, and traceability annotations (@implements, @verifies).
-  Use whenever defining product outcomes, drafting or approving specifications,
+  Use for formalizing outcomes, drafting or approving behavioral specifications,
   updating contracts, or running contract/traceability validators.
 ---
 
 # Behavioral Specifications & Contract Traceability
 
+Use the [document layout](../dev-doc-review/references/document-layout.md) to find owning product and design documents. Keep formal records in the two registry roots below.
+
 Define observable user outcomes and verifiable contracts before writing code.
 This skill works in lightweight repositories (using standalone requirement and
 contract files) as well as repositories with an automated contract validator
 and `TRACEABILITY.md`.
+
+Start from accepted outcomes and design constraints. Link the PRD and relevant decisions. For branching lifecycles, embed a state diagram in compatible Markdown and map guards to acceptance examples. Keep validated contract YAML unchanged in structure. See [diagram guidance](../dev-doc-review/references/diagramming.md).
 
 ## Required repository layout
 
@@ -32,6 +36,32 @@ resource files below as authoring templates only.
 When migrating, inventory existing records and check destinations for collisions.
 Preserve IDs, versions, lifecycle status and traces. Update links, tooling and
 generated reports. Flag conflicting records for resolution without overwriting either.
+
+## Control record growth
+
+Before allocating an ID, search by user outcome, domain and affected interface.
+Inspect existing obligations, traces and lifecycle status. Use the generated
+report or `--records` for a large registry. A ticket, test case, helper or
+diagram alone does not require a new formal record.
+
+- Extend a requirement with obligations and examples when the same user
+  outcome is approved and retired together. Split independently changeable
+  outcomes. For example, valid and expired resume tokens are cases of
+  resuming an upload. Cancelling the upload is a separate outcome.
+- Group clauses for one coherent behavioral boundary with a shared lifecycle
+  and verification policy. A contract can trace multiple requirements and an
+  outcome can span multiple contracts. Reuse applicable clauses. Avoid an
+  automatic requirement/contract pair per feature or per function.
+- Keep one record per ID and file. Preserve semantic approval and version
+  rules below. Never concatenate YAML documents or collapse existing IDs
+  to reduce counts. For genuine replacements, preserve history and migrate
+  references through the lifecycle.
+- For crowded registries, mirror stable domain folders such as
+  `specifications/requirements/auth/REQ-AUTH-001.md` and
+  `specifications/contracts/auth/AUTH-TOKEN-001.yaml`. Avoid hidden or
+  build-output folders. Keep indexes outside record trees. Before and after
+  a move compare the discovered ID sets, validate links and regenerate any
+  tracked report. Folder moves alone do not change IDs or versions.
 
 ## 1. Authoring Requirements (`REQ-DOMAIN-NNN.md`)
 

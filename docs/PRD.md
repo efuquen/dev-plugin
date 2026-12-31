@@ -1,0 +1,109 @@
+# `dev-plugin` — Product Requirements Document (PRD)
+
+## 1. Purpose & Problem Statement
+
+Through real-world AI-assisted software development, a rigorous, repeatable engineering workflow has emerged across `AGENTS.md`, `CONTRIBUTING.md`, engineering standards, tracking guides, specification registries, and local verification scripts. That workflow enforces high standards—colocated JJ + Git hygiene, structured PR & review loops, Design by Contract + TDD, contract-oriented documentation, behavioral traceability, and quota-efficient execution—but in a typical single-repo setup it ends up:
+
+1. **Tightly coupled** to one repository's paths, domain rules, and custom scripts.
+2. **Monolithic in context**, loading large always-on instruction files even when only one procedure (e.g., PR review or doc checks) is needed.
+3. **Hard to adopt** in new or existing repositories without copying and manually trimming markdown files.
+
+**Goal:** Package the portable parts of this workflow into a standalone, versioned agent plugin (`dev-plugin`) that can be installed once globally or referenced per repository, works across coding agents that support `AGENTS.md` + `skills/<name>/SKILL.md`, and makes instituting the workflow in any repo fast and consistent.
+
+### 1.1 Product scope
+
+Developers and maintainers often start with a problem whose solution is
+unclear. They need to compare possibilities before creating delivery records.
+A team with an approved design should be able to start further along.
+
+The workflow connects discovery, product definition and technical decisions with
+the existing engineering workflow. A user can stop with ideas in chat, save
+a product document or request a design and implementation together. Mandatory
+stage gates, a separate project database and a new rendering service are
+outside scope.
+
+## 2. Design Principles
+
+1. **Thin always-on rules, rich on-demand skills.** Keep `rules/AGENTS.md` concise (~40–60 lines) so it protects context budget. Move multi-step procedures, checklists, and templates into `skills/<name>/SKILL.md` (progressive disclosure).
+2. **Zero-dependency core, tool-aware adaptation.** Every skill must work out of the box in a brand-new repo using standard CLIs (`jj`, `git`, `gh`, `cargo`, `pnpm`, etc.), while automatically detecting and delegating to repo-local automation (e.g., `tools/project/cli.mjs`, `tools/contracts`, `tools/docs/check.sh`, `justfile`) when present.
+3. **Domain-agnostic.** Never hardcode project-specific domain constraints (such as product-specific privacy rules or a particular database stack). Those stay in each project's own slim `AGENTS.md`.
+4. **Cross-agent portable.** Follow the standard `skills/<name>/SKILL.md` (YAML frontmatter + Markdown) and `AGENTS.md` conventions so the same repository works natively in Antigravity and can be symlinked or imported into Claude Code, Codex, Cursor, and Gemini CLI.
+5. **Preserve strict engineering guarantees.** Do not dilute TDD, Design by Contract, explicit approval before semantic changes, or the distinction between *implemented*, *verified*, *committed*, *pushed*, and *released*.
+6. **Visual by design.** Preserve useful diagrams in canonical documents. Maintain them as behavior changes and keep a prose explanation for readers without rendering support.
+
+---
+
+## 3. Workflow and outcomes
+
+The [README](../README.md) shows the full delivery path. The router chooses
+an entry point based on the question. This example follows a new idea
+through discovery and illustrates where to stop.
+
+```mermaid
+flowchart TD
+    A[User request] --> B{Desired outcome?}
+    B -->|Explore an idea| C[dev-explore]
+    B -->|Define a product| D[dev-prd]
+    B -->|Choose a technical approach| E[dev-design]
+    B -->|Existing delivery task| F[Matching delivery skill]
+    C -->|Ideas only| G[Answer in chat]
+    C -->|PRD also requested| D
+    D -->|Product scope only| H[Return or save PRD]
+    D -->|Design also requested| E
+    E --> I[Recommendation, design, RFC or ADR]
+```
+
+### 3.1 Entry and discovery
+
+- **dev** identifies intent, reads relevant context and loads the fewest necessary skills. Carry forward source links, accepted decisions, assumptions and unresolved questions. Respect direct specialist requests.
+- **dev-explore** frames the affected user and problem, generates distinct alternatives and proposes a low-cost test. Preserve open options unless convergence is requested.
+- **dev-prd** defines goals, exclusions, journeys, measurable outcomes, constraints and rollout. Separate evidence from proposals. Link formal requirements instead of copying them.
+- **dev-design** traces existing paths, compares alternatives against common constraints and records failure handling, rollout and verification. A recommendation remains proposed until accepted.
+
+### 3.2 Visual acceptance criteria
+
+A branching journey belongs in the PRD, interacting components and significant
+sequences in the design, and lifecycle transitions alongside behavioral
+requirements. Link across documents. Use [shared guidance](../skills/dev-doc-review/references/diagramming.md)
+to check syntax, readable labels, direction and consistency with the source.
+When code changes a boundary, update the affected view in the same change.
+
+### 3.3 Documentation acceptance criteria
+
+A contributor should be able to follow the README to product scope and
+[current architecture](DESIGN.md). When a project already has an authoritative
+document, edits preserve that location. With no local convention, use the
+[document layout](../skills/dev-doc-review/references/document-layout.md).
+A new feature should not require a new set of overview documents.
+
+Formal records retain stable identities. Related acceptance cases share an
+outcome, and related clauses share a contract when they evolve together.
+Moving a record into a domain folder must preserve the discovered IDs and
+all implementation and verification links.
+
+### 3.4 Delivery
+
+Once a direction is chosen, contributors can formalize behavior, plan
+increments, implement a slice and verify the result. They can also request
+repository setup, documentation review or PR work independently. The
+[technical design](DESIGN.md) describes each specialist's responsibilities.
+
+---
+
+## 4. Delivery and validation
+
+1. **Phase 1 — Foundation & Core Daily Skills**
+   - `plugin.json`, `README.md`, thin `rules/AGENTS.md`
+   - `dev-pr`, `dev-implement`, and `dev-verify`
+   - Local install test in Antigravity (verify plugin discovery and skill activation)
+2. **Phase 2 — Tracking & Documentation Skills**
+   - `dev-track` + `dev-doc-review`
+3. **Phase 3 — Formal Specs & Repo Bootstrapping**
+   - `dev-spec` + `dev-bootstrap` (with starter templates)
+4. **Phase 4 — Discovery and design (0.2.0)**
+   - Add the router, discovery, PRD and design skills plus shared diagram guidance.
+   - Check both manifests, all eleven skills and bundled reference links in CI.
+5. **Phase 5 — Dogfooding & Validation**
+   - Run the [workflow evaluations](../evals/README.md) on each target host. Record routing accuracy, missing artifacts and unintended writes. Require each scenario to meet its rubric before claiming host support.
+   - Run `dev-bootstrap` on a fresh scratch repo to verify end-to-end onboarding.
+   - Optionally migrate an existing repository to a slimmed-down `AGENTS.md` to confirm zero regression in workflow behavior.
