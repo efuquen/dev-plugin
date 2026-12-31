@@ -70,8 +70,8 @@ for placement, examples and when to split a document.
 
 ## Bring an existing project into the workflow
 
-Use plain language or prefix the request with `$dev` or `$dev-bootstrap`
-in Codex. The requested outcome determines the mode.
+Use plain language or invoke `dev` or `dev-bootstrap` directly (using `/dev`
+or `$dev` depending on your host). The requested outcome determines the mode.
 
 | Mode | Example | Effect |
 | --- | --- | --- |

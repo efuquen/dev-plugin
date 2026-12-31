@@ -49,11 +49,12 @@ CI checks package structure separately. It does not evaluate agent judgment.
 
 ## Repository onboarding trials
 
-Use separate disposable Git repositories and fresh Codex sessions. Use the
-installed plugin and prefix prompts with `$dev` to exercise the router or
-`$dev-bootstrap` to isolate mode selection. Capture tool calls and compare
-all working files against a pre-trial snapshot including pending edits.
-Never use real remotes or credentials.
+Use separate disposable Git repositories and fresh sessions with this
+checkout installed and the rules loaded. Invoke `dev` to exercise the router
+or `dev-bootstrap` to isolate mode selection (using your host's skill syntax,
+such as `/dev` or `$dev`). Capture tool calls and compare all working files
+against a pre-trial snapshot including pending edits. Never use real remotes
+or credentials.
 
 ### Initialize
 
