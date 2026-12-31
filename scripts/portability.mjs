@@ -2,7 +2,7 @@ const checks = [
   ["host name", /\b(?:codex|openai|chatgpt|claude|gemini|antigravity|copilot|windsurf|cursor (?:ide|editor|agent)|(?:open|launch|using|in) cursor)\b/i],
   ["host configuration", /\.(?:agents|cursor|claude|codex|gemini|antigravity|windsurf)[/\\]|\b(?:SessionStart|CODEX_HOME|CLAUDE_PLUGIN_ROOT)\b/i],
   ["host tool", /\b(?:mcp__\w+|exec_command|write_stdin|multi_tool_use|spawn_agent|apply_patch)\b/],
-  ["quoted invocation", /\b(?:run|invoke|type|use)\s+"\$dev(?:-[a-z-]+)?"/i],
+  ["quoted invocation", /\b(?:run|invoke|type|use)\s+"(?:\/|\$)dev(?:-[a-z-]+)?"/i],
   ["skill invocation", /(?:^|[\s`"'(])(?:\/dev(?!\/)|\$dev)(?:-[a-z][\w-]*)?(?=$|[\s`'.,!?:;)])/],
 ];
 

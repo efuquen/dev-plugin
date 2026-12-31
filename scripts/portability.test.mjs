@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import test from "node:test";
 import { findings } from "./portability.mjs";
 
@@ -8,6 +8,8 @@ test("shared instructions reject host-specific examples with file and line", () 
   for (const [path, line] of [
     ["docs/guide.md", "Open Cursor to install the plugin"],
     ["rules/AGENTS.md", 'Run "$dev" for help'],
+    ["rules/AGENTS.md", 'Run "/dev" for help'],
+    ["skills/x/SKILL.md", 'Use "/dev-bootstrap"'],
     ["README.md", "Start a fresh Codex session"],
     ["evals/README.md", "invoke `$dev` or `/dev`"],
     ["rules/AGENTS.md", "Load CLAUDE.md first"],
@@ -54,7 +56,7 @@ test("adapter documentation, manifests and test infrastructure can name hosts", 
 test("portable files in this checkout follow the host boundary", () => {
   const paths = execFileSync("git", ["ls-files", "-z", "--cached", "--others",
     "--exclude-standard", "--", "README.md", "plugin.json", "rules", "skills",
-    "docs", "evals"], { encoding: "utf8" }).split("\0").filter(Boolean);
+    "docs", "evals"], { encoding: "utf8" }).split("\0").filter(path => path && existsSync(path));
   assert.ok(paths.includes("skills/dev/SKILL.md"), "Run from the checkout root");
   const errors = paths.flatMap(path => findings(path, readFileSync(path, "utf8")));
   assert.equal(errors.length, 0, errors.join("\n"));
