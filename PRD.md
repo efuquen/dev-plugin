@@ -12,6 +12,18 @@ Through real-world AI-assisted software development, a rigorous, repeatable engi
 
 ---
 
+## Product scope for 0.2.0
+
+Developers and maintainers often start with a problem whose solution is
+unclear. They need to compare possibilities before creating delivery records.
+A team with an approved design should be able to start further along.
+
+The release adds discovery, product definition and technical decisions to
+the existing engineering workflow. A user can stop with ideas in chat, save
+a product document or request a design and implementation together. Mandatory
+stage gates, a separate project database and a new rendering service are
+outside scope.
+
 ## 2. Design Principles
 
 1. **Thin always-on rules, rich on-demand skills.** Keep `rules/AGENTS.md` concise (~40–60 lines) so it protects context budget. Move multi-step procedures, checklists, and templates into `skills/<name>/SKILL.md` (progressive disclosure).
@@ -19,6 +31,7 @@ Through real-world AI-assisted software development, a rigorous, repeatable engi
 3. **Domain-agnostic.** Never hardcode project-specific domain constraints (such as product-specific privacy rules or a particular database stack). Those stay in each project's own slim `AGENTS.md`.
 4. **Cross-agent portable.** Follow the standard `skills/<name>/SKILL.md` (YAML frontmatter + Markdown) and `AGENTS.md` conventions so the same repository works natively in Antigravity and can be symlinked or imported into Claude Code, Codex, Cursor, and Gemini CLI.
 5. **Preserve strict engineering guarantees.** Do not dilute TDD, Design by Contract, explicit approval before semantic changes, or the distinction between *implemented*, *verified*, *committed*, *pushed*, and *released*.
+6. **Visual by design.** Preserve useful diagrams in canonical documents. Maintain them as behavior changes and keep a prose explanation for readers without rendering support.
 
 ---
 
@@ -34,6 +47,10 @@ dev-plugin/
 ├── rules/
 │   └── AGENTS.md                      # Thin, universal always-on rules & skill router
 └── skills/
+    ├── dev/                           # Intent routing and handoffs
+    ├── dev-explore/                   # Opportunity framing and validation
+    ├── dev-prd/resources/             # Product requirements template
+    ├── dev-design/resources/          # Design, RFC and ADR templates
     ├── dev-pr/
     │   ├── SKILL.md                   # JJ bookmarks, PR lifecycle, CI, implementer & reviewer flows
     │   └── references/
@@ -51,6 +68,7 @@ dev-plugin/
     ├── dev-doc-review/
     │   ├── SKILL.md                   # Inline source docs & repo Markdown/ADR review procedure
     │   └── references/
+    │       ├── diagramming.md            # Shared visual guidance and linked examples
     │       ├── source-doc-templates.md    # Rustdoc/TSDoc/docstring examples with contract headings
     │       └── markdown-doc-checklist.md  # Guides, README, architecture & ADR review checklist
     ├── dev-spec/
@@ -76,11 +94,42 @@ Only invariants that apply to *every* turn belong in `rules/AGENTS.md`:
 - **Safety & VCS boundary:** Never push directly to `main` (including force pushes). Preserve unrelated work. Never infer consent to transmit private data, spend money, or publish releases.
 - **Honest status vocabulary:** Always distinguish *implemented*, *verified*, *committed*, *pushed*, and *released*. Never weaken specs, delete checks, or game coverage denominators to make a test pass.
 - **Quota-efficient execution:** Scope first, read once, bound exploratory output (~100 lines) and initial failure excerpts (~20 lines), keep verbose logs local, verify deliberately, batch safely, and record once.
-- **Skill routing table:** Concise pointer telling the agent which `dev-plugin` skill to load for PRs/reviews, GitHub tracking, implementing changes, verifying changes, documentation reviews, specs/contracts, and repo bootstrapping.
+- **Skill routing and diagrams.** Select specialists by intent and maintain useful visual explanations in the documents they describe.
 
----
+## 5. Workflow and skill responsibilities
 
-## 5. Planned Skills
+The [README](README.md) shows the full delivery path. The router chooses
+an entry point based on the question. This example follows a new idea
+through discovery and illustrates where to stop.
+
+```mermaid
+flowchart TD
+    A[User request] --> B{Desired outcome?}
+    B -->|Explore an idea| C[dev-explore]
+    B -->|Define a product| D[dev-prd]
+    B -->|Choose a technical approach| E[dev-design]
+    B -->|Existing delivery task| F[Matching delivery skill]
+    C -->|Ideas only| G[Answer in chat]
+    C -->|PRD also requested| D
+    D -->|Product scope only| H[Return or save PRD]
+    D -->|Design also requested| E
+    E --> I[Recommendation, design, RFC or ADR]
+```
+
+### Entry and discovery
+
+- **dev** identifies intent, reads relevant context and loads the fewest necessary skills. Carry forward source links, accepted decisions, assumptions and unresolved questions. Respect direct specialist requests.
+- **dev-explore** frames the affected user and problem, generates distinct alternatives and proposes a low-cost test. Preserve open options unless convergence is requested.
+- **dev-prd** defines goals, exclusions, journeys, measurable outcomes, constraints and rollout. Separate evidence from proposals. Link formal requirements instead of copying them.
+- **dev-design** traces existing paths, compares alternatives against common constraints and records failure handling, rollout and verification. A recommendation remains proposed until accepted.
+
+### Visual acceptance criteria
+
+A branching journey belongs in the PRD, interacting components and significant
+sequences in the design, and lifecycle transitions alongside behavioral
+requirements. Link across documents. Use [shared guidance](skills/dev-doc-review/references/diagramming.md)
+to check syntax, readable labels, direction and consistency with the source.
+When code changes a boundary, update the affected view in the same change.
 
 ### 5.1 `dev-pr`
 - **When to activate:** Creating/updating commits and bookmarks, pushing feature branches, opening/updating GitHub PRs, monitoring CI, responding to PR review comments, or performing a PR review.
@@ -143,7 +192,7 @@ Only invariants that apply to *every* turn belong in `rules/AGENTS.md`:
 
 ## 6. Companion Tooling Strategy
 
-Projects adopting this workflow may also use executable Node/shell tooling (`tools/contracts`, `tools/docs`, `tools/project`, `tools/coverage`). Keeping `dev-plugin` **purely declarative (Markdown + JSON + small templates)** keeps installation instant and dependency-free.
+Projects adopting this workflow may also use executable Node/shell tooling (`tools/contracts`, `tools/docs`, `tools/project`, `tools/coverage`). The plugin ships Markdown, manifests, templates and bundled Node.js validators. Adoption requires no package installation for the validators.
 
 - **Now:** Skills detect and invoke those tools automatically when present in a repo, and fall back gracefully to `gh`, `jj`, `cargo`, `pnpm`, etc., when absent.
 - **Later (optional):** If you want `tools/contracts` or `tools/project` in multiple repos, they can be extracted into their own installable CLI package(s) or a template repo, and `dev-plugin` skills will detect them on `$PATH` as well as in `tools/`.
@@ -178,7 +227,11 @@ Projects adopting this workflow may also use executable Node/shell tooling (`too
    - `dev-track` + `dev-doc-review`
 3. **Phase 3 — Formal Specs & Repo Bootstrapping**
    - `dev-spec` + `dev-bootstrap` (with starter templates)
-4. **Phase 4 — Dogfooding & Validation**
+4. **Phase 4 — Discovery and design (0.2.0)**
+   - Add the router, discovery, PRD and design skills plus shared diagram guidance.
+   - Check both manifests, all eleven skills and bundled reference links in CI.
+5. **Phase 5 — Dogfooding & Validation**
+   - Run the [workflow evaluations](evals/README.md) on each target host. Record routing accuracy, missing artifacts and unintended writes. Require each scenario to meet its rubric before claiming host support.
    - Run `dev-bootstrap` on a fresh scratch repo to verify end-to-end onboarding.
    - Optionally migrate an existing repository to a slimmed-down `AGENTS.md` to confirm zero regression in workflow behavior.
 
@@ -191,4 +244,4 @@ Projects adopting this workflow may also use executable Node/shell tooling (`too
 3. **PR review skill overlap:** `dev-pr` replaces the standalone global `github-pr-review` skill (absorbing its inline review, re-verification, and thread-resolution mechanics).
 4. **Language scope in `dev-doc-review`:** Generalize inline source doc conventions and templates across languages (Rustdoc, TSDoc, Python, Go, etc.).
 5. **Repo remote:** Publish to GitHub at `https://github.com/efuquen/dev-plugin` and pre-fill `repository` and `author` metadata in `plugin.json`.
-6. **Skill naming:** Prefix all skills with `dev-` using short action names (`dev-pr`, `dev-track`, `dev-implement`, `dev-verify`, `dev-doc-review`, `dev-spec`, `dev-bootstrap`) to avoid cross-plugin collisions and group them cleanly under `/dev-`.
+6. **Skill naming.** Reserve `dev` for routing. Prefix specialists with `dev-` and retain `dev-pr` for the GitHub delivery lifecycle, including review and CI.

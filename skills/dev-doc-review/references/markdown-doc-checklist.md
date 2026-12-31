@@ -32,3 +32,12 @@ architecture guides, runbooks, and Architecture Decision Records (ADRs).
       (`proposed`, `accepted`, `superseded`, `deprecated`).
 - [ ] If superseding an older decision, updates the older ADR's status and
       cross-links both directions.
+
+## Visual coverage
+
+- [ ] Would a missing diagram clarify a decision, boundary or failure path?
+- [ ] Does each view answer one question and distinguish current from proposed?
+- [ ] Do names, arrow directions, guards and recovery paths match the source?
+- [ ] Are labels readable at document width, with a prose takeaway?
+- [ ] Have changed relationships been updated in the canonical document?
+- [ ] Record any missing syntax or rendering checks per [diagramming guidance](./diagramming.md).

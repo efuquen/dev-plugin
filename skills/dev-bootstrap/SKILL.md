@@ -13,6 +13,8 @@ description: >-
 Onboard a repository cleanly without duplicating `dev-plugin`'s universal rules
 into every project.
 
+Locate the canonical docs and diagram format during setup. Preserve existing conventions and record where contributors should update diagrams. Avoid placeholder architecture files. See [diagram guidance](../dev-doc-review/references/diagramming.md).
+
 ## 1. Inspect the Target Repository
 
 Before creating or editing files:

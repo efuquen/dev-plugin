@@ -20,6 +20,7 @@ Minimize context bloat and repeated work without skipping required checks, TDD, 
 - **Keep logs local:** Capture verbose output privately, preserve exit statuses, and report concise sanitized summaries free of secrets or private data.
 - **Verify deliberately & batch safely:** Combine independent reads/checks, run focused red/green tests, then run required checks once against the final change.
 - **Record once:** Keep revision-specific evidence in one canonical tracker/issue and link to it elsewhere.
+- **Visual documentation:** Embed useful diagrams in canonical docs when they clarify boundaries, workflows or state. Prefer Mermaid where supported. Keep views synchronized with code and specifications.
 
 ## Workflow Skills (Load on Demand)
 
@@ -27,10 +28,14 @@ Load the matching skill before starting work in that area:
 
 | Task | Skill |
 | :--- | :--- |
+| Explicit dev request, ambiguous next step or multi-stage workflow | `dev` |
+| Brainstorming, opportunity discovery, challenging ideas or shaping an MVP | `dev-explore` |
+| Product requirements document, user journeys, outcomes and scope | `dev-prd` |
+| Technical decisions, system design, RFC or ADR proposals | `dev-design` |
 | Commits, bookmarks, pushing, PRs, CI, or PR reviews | `dev-pr` |
 | Roadmap, milestones, issues, project board, or increment trials | `dev-track` |
 | Planning vertical slices, DbC + TDD implementation, bug fixes, refactors | `dev-implement` |
 | Verification strategy, changed-code coverage gates, or gate exceptions | `dev-verify` |
-| Writing or reviewing inline source docs or Markdown/ADR docs | `dev-doc-review` |
+| Documenting existing systems, reviewing diagrams, source docs or Markdown/ADRs | `dev-doc-review` |
 | Authoring or reviewing requirements, contracts, or traceability | `dev-spec` |
 | Onboarding a new or existing repo onto this workflow | `dev-bootstrap` |

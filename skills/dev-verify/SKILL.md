@@ -12,6 +12,8 @@ description: >-
 Ensure every behavioral claim is backed by executed checks appropriate to its
 risk, with honest reporting of coverage and gaps.
 
+Trace relevant diagram branches to checks, including failure and recovery. Illustrate complex test topology when it clarifies simulated boundaries. A diagram alone provides no execution evidence. See [diagram guidance](../dev-doc-review/references/diagramming.md).
+
 ## 1. Select Verification Methods by Risk
 
 Derive positive, boundary, and failure cases from each applicable contract

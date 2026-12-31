@@ -12,6 +12,8 @@ description: >-
 Deliver working behavior in small, reversible increments backed by explicit
 contracts and failing-first tests.
 
+Before handoff, update affected component, sequence and lifecycle diagrams alongside code. Compare the implemented path with dev-design proposals and flag deviations. See [diagram guidance](../dev-doc-review/references/diagramming.md).
+
 ## 1. Scope the Vertical Slice
 
 1. **Locate context first:** Identify the active milestone/issue, user outcome,

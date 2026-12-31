@@ -4,7 +4,7 @@ description: >-
   Author and review behavioral requirements (REQ-*), Given/When/Then acceptance
   examples, Design-by-Contract YAML specifications (PRE/POST/INV/ERR),
   lifecycle transitions, and traceability annotations (@implements, @verifies).
-  Use whenever defining product outcomes, drafting or approving specifications,
+  Use for formalizing outcomes, drafting or approving behavioral specifications,
   updating contracts, or running contract/traceability validators.
 ---
 
@@ -14,6 +14,8 @@ Define observable user outcomes and verifiable contracts before writing code.
 This skill works in lightweight repositories (using standalone requirement and
 contract files) as well as repositories with an automated contract validator
 and `TRACEABILITY.md`.
+
+Start from accepted outcomes and design constraints. Link the PRD and relevant decisions. For branching lifecycles, embed a state diagram in compatible Markdown and map guards to acceptance examples. Keep validated contract YAML unchanged in structure. See [diagram guidance](../dev-doc-review/references/diagramming.md).
 
 ## Required repository layout
 

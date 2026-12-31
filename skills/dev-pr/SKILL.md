@@ -14,6 +14,8 @@ All changes to `main` go through a GitHub pull request. Never push directly to
 `main` (including force pushes). Merge through GitHub only with explicit
 maintainer authorization.
 
+When a complex change affects interactions, link the canonical diagram in the PR description or include a concise before/after view. Review changed arrows against the diff. See [diagram guidance](../dev-doc-review/references/diagramming.md).
+
 ## 1. Detect VCS & Inspect State
 
 Check whether the repository uses colocated JJ + Git (`.jj/` directory exists)

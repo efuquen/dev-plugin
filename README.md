@@ -1,20 +1,60 @@
 # dev-plugin
 
-A portable, zero-dependency AI coding agent plugin that packages a disciplined software engineering workflow into thin always-on rules and seven on-demand skills.
+Dev Workflow 0.2.0 provides eleven on-demand skills for taking a software
+idea from an open question to a reviewed change. The shared rules stay small.
+Load only the skills needed for the requested outcome.
 
-## What's Included
+## Start with a question
 
-- **Always-on rules** (`rules/AGENTS.md`): Core safety boundaries, honest status vocabulary, quota-efficient execution, and a skill router.
-- **Skills** (`skills/`):
-  - `dev-pr` — Colocated JJ + Git (with plain-Git fallback) commits, bookmarks, PR lifecycle, CI monitoring, inline reviews, and thread resolution.
-  - `dev-track` — `ROADMAP.md` delivery table contract (with bundled zero-dep validator `scripts/validate-roadmap.mjs`), increment planning & trials, GitHub issues/milestones, and project board hygiene.
-  - `dev-implement` — Vertical slices, riskiest-assumption-first experiments, Design by Contract, and red/green/refactor TDD.
-  - `dev-verify` — Verification strategy matrix, changed-code coverage gates, and exception governance.
-  - `dev-doc-review` — Contract-oriented inline source documentation (Rust, TypeScript, Python, Go, etc.) and repository Markdown/ADR review.
-  - `dev-spec` — Requirements (`REQ-*`), Given/When/Then acceptance examples, behavioral contracts (`PRE`/`POST`/`INV`/`ERR`), lifecycle rules, and traceability (with bundled zero-install validator `scripts/dist/cli.cjs`).
-  - `dev-bootstrap` — Scaffolds a new or existing repository with a slim `AGENTS.md`, `CONTRIBUTING.md`, `ROADMAP.md`, and issue templates.
+In Codex, type `$dev` followed by a question. The router is a skill.
+Codex CLI 0.180.0 rejects `/dev` as an unrecognized slash command.
+For a specific task, name a specialist directly, such as `$dev-explore`.
 
-Every skill works out of the box with standard CLIs (`jj`, `git`, `gh`, `node`, `cargo`, `pnpm`, etc.) — including the bundled spec and roadmap validators — and automatically delegates to repo-local tooling (`tools/project`, `tools/contracts`, `tools/docs`, `justfile`) when present.
+- `$dev Explore ways to help commuters finish uploads when the signal drops.`
+- `$dev Turn our chosen approach into a PRD. Save it in PRD.md.`
+- `$dev Compare checkpoint designs and diagram what happens after a timeout.`
+
+## From idea to delivery
+
+For a new product, begin with the problem. For an existing change, start at
+the relevant step and stop at the requested outcome. A bug fix can go
+straight to implementation.
+
+```mermaid
+flowchart TD
+    A[Idea or problem] --> B["dev-explore · Compare possibilities"]
+    B --> C["dev-prd · Define outcomes and scope"]
+    C --> D["dev-design · Choose an approach"]
+    D --> E["dev-spec · Specify behavior and contracts"]
+    E --> F["dev-track · Plan increments"]
+    F --> G["dev-implement · Build a slice"]
+    G --> H["dev-verify · Check the evidence"]
+    H -->|Checks pass| I["dev-pr · Review and deliver"]
+    H -->|Defect found| G
+```
+
+The router, repository setup and documentation review are available throughout.
+For branching journeys, system boundaries and state changes, skills embed
+[Mermaid diagrams](skills/dev-doc-review/references/diagramming.md) in the
+document that owns the explanation. Exploration stays in chat by default.
+
+## What's included
+
+- [`dev`](skills/dev/SKILL.md) selects the next skill and carries decisions between requested stages.
+- [`dev-explore`](skills/dev-explore/SKILL.md) frames problems, brainstorms alternatives and challenges assumptions.
+- [`dev-prd`](skills/dev-prd/SKILL.md) turns evidence and decisions into a [product requirements document](skills/dev-prd/resources/prd.md).
+- [`dev-design`](skills/dev-design/SKILL.md) compares options and drafts [designs](skills/dev-design/resources/design.md), [RFCs](skills/dev-design/resources/rfc.md) and [ADRs](skills/dev-design/resources/adr.md).
+- [`dev-spec`](skills/dev-spec/SKILL.md) links requirements, acceptance examples, contracts and tests.
+- [`dev-track`](skills/dev-track/SKILL.md) plans roadmap increments, trials, GitHub issues and milestones.
+- [`dev-implement`](skills/dev-implement/SKILL.md) builds vertical slices with Design by Contract and test-driven development.
+- [`dev-verify`](skills/dev-verify/SKILL.md) selects checks, measures changed-code coverage and records exceptions.
+- [`dev-pr`](skills/dev-pr/SKILL.md) handles JJ and Git commits, GitHub pull requests, CI and review threads.
+- [`dev-doc-review`](skills/dev-doc-review/SKILL.md) checks source docs, Markdown, decision records and diagrams.
+- [`dev-bootstrap`](skills/dev-bootstrap/SKILL.md) sets up project instructions, contributor guidance, roadmaps and issue templates.
+
+The bundled spec and roadmap validators run with Node.js. Skills prefer
+repository tooling when available. See the [PRD](PRD.md) for design decisions
+and [workflow evaluations](evals/README.md) for hands-on checks.
 
 ## Installation
 
@@ -29,7 +69,7 @@ codex plugin list --marketplace efuquen-dev
 ```
 
 Confirm that `dev-plugin@efuquen-dev` is installed and enabled. The plugin provides
-all seven skills. Its [SessionStart hook](hooks/hooks.json) uses `cat` to load
+all eleven skills. Its [SessionStart hook](hooks/hooks.json) uses `cat` to load
 [rules/AGENTS.md](rules/AGENTS.md) across repositories without editing your global
 or project instructions.
 
@@ -56,7 +96,7 @@ and **20 lines per failure**, followed by `implemented`, `verified`, `committed`
 
 If the rules are missing, check that the plugin is enabled and the hook is trusted
 in `/hooks`. Codex caches the checkout. After editing rules, hooks, or skills,
-rerun `codex plugin add dev-plugin@efuquen-dev`, review any changed hook in
+rerun `codex plugin add dev-plugin@efuquen-dev`, review the hook again if prompted in
 `/hooks`, and repeat the test in a new session.
 
 ### Gemini global install
