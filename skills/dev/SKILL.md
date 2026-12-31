@@ -8,6 +8,8 @@ description: >-
 
 # Choose the next action
 
+When a request spans documents, locate the current product and system overviews using the [document layout](../dev-doc-review/references/document-layout.md). Pass their paths to the relevant specialists.
+
 Identify the requested outcome and where to stop. Respect explicit skill choices.
 For a clear request, go directly to the matching skill. Read its SKILL.md before
 doing the work. Resolve siblings relative to this skill or by installed name.

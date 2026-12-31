@@ -16,6 +16,10 @@ architecture guides, runbooks, and Architecture Decision Records (ADRs).
       ordering or ownership rules.
 
 ## Structure & Navigation
+- [ ] **Ownership:** Check the [document layout](./document-layout.md) and
+      local conventions. Can a contributor reach the canonical overview from
+      the README and follow it to the relevant feature, decision or record?
+      Flag duplicates, abandoned proposals and broken links after moves.
 - [ ] **Caller-first order:** Starts with purpose/outcome, prerequisites, and
       the happy-path workflow before edge cases and deep internals.
 - [ ] **Links resolve:** All relative links, anchors, and referenced files

@@ -8,6 +8,8 @@ description: >-
 
 # Explore an opportunity
 
+For a requested saved brief, follow the [document layout](../dev-doc-review/references/document-layout.md). Keep candidate ideas separate from accepted product scope.
+
 Start with what the user knows. Match their pace and requested mode. For
 brainstorming, offer ideas immediately. For critique, lead with the strongest
 counterargument. Ask one high-value question when it would change the options.

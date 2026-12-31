@@ -31,10 +31,11 @@ jobs:
           codex = json.loads((root / ".codex-plugin/plugin.json").read_text())
           assert codex["version"] == manifest["version"]
           rules = (root / "rules/AGENTS.md").read_text()
-          guides = [root / "README.md", root / "PRD.md"]
+          guides = [root / "README.md", root / "docs/PRD.md", root / "docs/DESIGN.md"]
           for doc in guides:
               assert "```mermaid" in doc.read_text()
-          for doc in guides + skills + list(root.glob("skills/dev-doc-review/references/*diagram*.md")):
+          references = list(root.glob("skills/*/references/*.md"))
+          for doc in guides + skills + references + [root / "evals/README.md"]:
               for link in re.findall(r"\]\((?!https?://)([^ )#]+)\)", doc.read_text()):
                   assert (doc.parent / link).is_file(), (doc, link)
           router = (root / "skills/dev/SKILL.md").read_text()

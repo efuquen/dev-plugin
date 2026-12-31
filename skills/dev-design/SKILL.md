@@ -8,6 +8,8 @@ description: >-
 
 # Decide how the system should work
 
+Use the [document layout](../dev-doc-review/references/document-layout.md) for saved work. Default to `docs/DESIGN.md` for the current system overview. Keep focused proposals separate and link them from the overview.
+
 1. Find the user outcome, relevant PRD, requirements and existing decisions.
    Trace the current path from callers through data ownership to external
    systems. Cite paths or records. For greenfield work, identify assumptions.

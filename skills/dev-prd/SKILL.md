@@ -8,6 +8,8 @@ description: >-
 
 # Define the product
 
+For saved work, follow the [document layout](../dev-doc-review/references/document-layout.md). Maintain the living product overview in `docs/PRD.md` by default. Link independent feature PRDs from it.
+
 1. Locate the canonical PRD and related decisions. Reuse the repository format
    or adapt the [PRD template](./resources/prd.md). Update existing sections
    in place for edits. For review only, report prioritized gaps and their impact.

@@ -6,13 +6,13 @@ Load only the skills needed for the requested outcome.
 
 ## Start with a question
 
-In Codex, type `$dev` followed by a question. The router is a skill.
-Codex CLI 0.180.0 rejects `/dev` as an unrecognized slash command.
-For a specific task, name a specialist directly, such as `$dev-explore`.
+Ask in plain language or invoke the router with `$dev` in Codex or `/dev`
+on hosts that expose skills as slash commands. You can also select a
+specialist directly.
 
-- `$dev Explore ways to help commuters finish uploads when the signal drops.`
-- `$dev Turn our chosen approach into a PRD. Save it in PRD.md.`
-- `$dev Compare checkpoint designs and diagram what happens after a timeout.`
+- “Explore ways to help commuters finish uploads when the signal drops.”
+- “Turn our chosen approach into a PRD and save it.”
+- “Compare checkpoint designs and diagram what happens after a timeout.”
 
 ## From idea to delivery
 
@@ -53,12 +53,27 @@ document that owns the explanation. Exploration stays in chat by default.
 - [`dev-bootstrap`](skills/dev-bootstrap/SKILL.md) sets up project instructions, contributor guidance, roadmaps and issue templates.
 
 The bundled spec and roadmap validators run with Node.js. Skills prefer
-repository tooling when available. See the [PRD](PRD.md) for design decisions
-and [workflow evaluations](evals/README.md) for hands-on checks.
+repository tooling when available.
+
+## Where to find and save documents
+
+Start with this plugin's [product scope](docs/PRD.md), [technical design](docs/DESIGN.md)
+or [workflow evaluations](evals/README.md).
+
+In your project, keep established paths. Otherwise start with a living
+`docs/PRD.md` for user outcomes and `docs/DESIGN.md` for current architecture.
+Link independent feature work from those overviews. Keep `ROADMAP.md` and
+generated `TRACEABILITY.md` at the root when used. Group large registries
+by domain under `specifications/requirements/` and `specifications/contracts/`.
+See the [document layout](skills/dev-doc-review/references/document-layout.md)
+for placement, examples and when to split a document.
 
 ## Installation
 
 ### Codex
+
+Use `$dev` or name a specialist such as `$dev-explore`. Codex CLI 0.180.0
+rejects literal `/dev` as an unrecognized slash command.
 
 From the checkout root, register this local marketplace and install Dev Workflow for your user account.
 

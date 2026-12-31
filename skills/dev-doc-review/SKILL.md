@@ -10,6 +10,8 @@ description: >-
 
 # Documentation Writing & Review
 
+Use the [document layout](./references/document-layout.md) to locate the authoritative source and review navigation before adding files.
+
 Write and review documentation for a contributor who knows the language but is
 new to the feature. Read rendered documentation in the order a caller
 encounters it.

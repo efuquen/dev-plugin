@@ -9,6 +9,8 @@ description: >-
 
 # Implement Change (Vertical Slices, DbC & TDD)
 
+Use the [document layout](../dev-doc-review/references/document-layout.md) to find existing product and design decisions. Reconcile changed behavior with the living overviews before handoff.
+
 Deliver working behavior in small, reversible increments backed by explicit
 contracts and failing-first tests.
 

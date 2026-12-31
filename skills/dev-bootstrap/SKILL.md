@@ -10,6 +10,8 @@ description: >-
 
 # Bootstrap Repository for `dev-plugin`
 
+Follow the [document layout](../dev-doc-review/references/document-layout.md). Inspect existing root and package docs. Adapt contributor and agent pointers to actual locations. Link existing overviews from the README when in scope. Create narrative docs only for real content.
+
 Onboard a repository cleanly without duplicating `dev-plugin`'s universal rules
 into every project.
 
