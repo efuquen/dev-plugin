@@ -4,6 +4,8 @@ These universal rules apply across repositories using `dev-plugin`. Project-spec
 
 ## Core Safeguards
 
+- **Host neutrality:** In shared workflows and examples, name skills and required capabilities. Keep host commands, tool names and configuration paths in dedicated integration guides or adapters.
+
 - **Never push directly to `main`** (including force pushes). All changes to `main` go through a pull request.
 - **Preserve unrelated work.** Inspect repository state before editing and keep changes focused and reversible.
 - **Explicit consent for external effects.** Never infer permission to transmit private data, spend money, merge pull requests, publish releases, or message external stakeholders.
@@ -20,7 +22,7 @@ Minimize context bloat and repeated work without skipping required checks, TDD, 
 - **Keep logs local:** Capture verbose output privately, preserve exit statuses, and report concise sanitized summaries free of secrets or private data.
 - **Verify deliberately & batch safely:** Combine independent reads/checks, run focused red/green tests, then run required checks once against the final change.
 - **Record once:** Keep revision-specific evidence in one canonical tracker/issue and link to it elsewhere.
-- **Document ownership:** Update existing canonical docs in place. Default to `docs/PRD.md` for outcomes and `docs/DESIGN.md` for architecture. Follow the document layout in `dev-doc-review` for focused artifacts.
+- **Document ownership:** Update canonical docs in place unless migration is requested. Default to `docs/PRD.md` for outcomes and `docs/DESIGN.md` for architecture. Follow the document layout in `dev-doc-review` for focused artifacts.
 - **Visual documentation:** Embed useful diagrams in canonical docs when they clarify boundaries, workflows or state. Prefer Mermaid where supported. Keep views synchronized with code and specifications.
 
 ## Workflow Skills (Load on Demand)
@@ -39,4 +41,4 @@ Load the matching skill before starting work in that area:
 | Verification strategy, changed-code coverage gates, or gate exceptions | `dev-verify` |
 | Documenting existing systems, reviewing diagrams, source docs or Markdown/ADRs | `dev-doc-review` |
 | Authoring or reviewing requirements, contracts, or traceability | `dev-spec` |
-| Onboarding a new or existing repo onto this workflow | `dev-bootstrap` |
+| Initialize missing conventions, audit repository standards read-only or adopt them through explicit migration | `dev-bootstrap` |

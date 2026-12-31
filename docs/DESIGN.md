@@ -1,9 +1,21 @@
 # Dev Workflow technical design
 
 The [product requirements](PRD.md) define the outcomes. This guide describes
-how the plugin delivers them. The host discovers skills from their metadata.
-In Codex a trusted [SessionStart hook](../hooks/hooks.json) loads the shared
-rules. An explicit skill invocation also works when the hook is inactive.
+how the plugin delivers them.
+
+## Host integration contract
+
+Each integration must make three capabilities available. See the
+[setup guide](hosts/setup.md) for host-specific instructions and the
+[compatibility matrix](hosts/compatibility.md) for evidence.
+
+1. **Discover skills.** Expose skill metadata and the entire installed tree,
+   including sibling references, templates and bundled scripts.
+2. **Load rules.** Supply `rules/AGENTS.md` at session start or explicitly
+   include it as context. Report manual setup separately from automatic loading.
+3. **Invoke a skill.** Translate the host’s invocation mechanism into a skill
+   name and request. Support explicit selection even when automatic routing
+   is unavailable. The router and specialists use the same procedures either way.
 
 ```mermaid
 flowchart TD
@@ -24,19 +36,27 @@ to find existing artifacts before choosing a destination.
 
 ## 1. Repository & Plugin Architecture
 
+Run `node --test scripts/portability.test.mjs` from the repository root.
+CI checks the README, shared manifest, rules, skills, docs and evaluations
+for known host names, configuration paths, invocation syntax and tool calls.
+Keep integration examples in `docs/hosts/`. Manifests for individual hosts,
+hooks and test fixtures live outside the shared paths. Add a failing example
+and a nearby legitimate use when extending the guard. Review new integrations
+for semantic assumptions that a text scan cannot detect.
+
 `dev-plugin` is a colocated JJ + Git repository structured directly as a valid plugin bundle:
 
 ```text
 dev-plugin/
 ├── plugin.json                        # Plugin manifest (name, description, version, repository)
-├── .codex-plugin/plugin.json          # Codex manifest
 ├── docs/
 │   ├── PRD.md                         # Product outcomes
-│   └── DESIGN.md                      # System architecture
-├── hooks/hooks.json                   # Codex session initialization
+│   ├── DESIGN.md                      # System architecture
+│   └── hosts/                         # Integration guides and evidence
+├── hooks/                             # Optional session integration
 ├── README.md                          # Human-facing installation & usage guide
 ├── rules/
-│   └── AGENTS.md                      # Thin, universal always-on rules & skill router
+│   └── AGENTS.md                      # Shared engineering rules & skill router
 └── skills/
     ├── dev/
     │   └── SKILL.md                   # Intent routing and handoffs
@@ -75,7 +95,8 @@ dev-plugin/
     │       ├── requirement.md         # Starter REQ-DOMAIN-NNN template
     │       └── contract.yaml          # Starter DOMAIN-TOPIC-NNN template
     └── dev-bootstrap/
-        ├── SKILL.md                   # Scaffolds a new/existing repo to adopt dev-plugin
+        ├── SKILL.md                   # Initialize, audit or adopt
+        ├── references/                # Inventory, migration and validation
         └── resources/
             ├── AGENTS.md.tmpl         # Thin project-specific AGENTS.md template
             ├── CONTRIBUTING.md.tmpl   # Starter contributor & verification guide
@@ -148,12 +169,31 @@ Only invariants that apply to *every* turn belong in `rules/AGENTS.md`:
   - **Tool adaptation:** If `tools/contracts` exists in the repo, run its `check`, `test`, and `report | diff - TRACEABILITY.md` gates. In repos without the validator, still apply the templates and review discipline cleanly.
 
 ### 3.7 `dev-bootstrap`
-- **When to activate:** Setting up a new repository or onboarding an existing repository onto `dev-plugin`.
-- **Core workflow:**
-  - Inspect the target repo (VCS, language/stack, existing docs, GitHub remote).
-  - Optionally initialize colocated JJ + Git (`jj git init --colocate`).
-  - Generate a thin, project-specific `AGENTS.md` (stack, commands, domain constraints, local pointers) without duplicating `dev-plugin` rules.
-  - Create both record directories without sample records. Adapt contributor guidance, roadmap and issue templates to local conventions.
+
+The [bootstrap skill](../skills/dev-bootstrap/SKILL.md) dispatches by intent.
+Initialization scaffolds workflow files only. An explanation stays in chat. An ambiguous request to reorganize an existing
+repository starts with read-only assessment if permission to edit is unclear.
+
+```mermaid
+flowchart TD
+    A{Requested outcome} -->|Initialize| B[Fill missing essentials in place]
+    A -->|Audit| C[Inspect files and report in chat]
+    A -->|Adopt| D[Inventory and capture baseline]
+    D --> E{Safe destination?}
+    E -->|Yes| F[Move artifact and update consumers]
+    E -->|No| G[Preserve conflicting files and report]
+    B --> H[Verify affected areas]
+    F --> H
+```
+
+Audit uses the [inventory checklist](../skills/dev-bootstrap/references/repository-audit.md)
+without running project code. Adoption reuses that inventory, groups changes
+by dependency and checks each destination before writing. The
+[migration workflow](../skills/dev-bootstrap/references/adoption-workflow.md)
+separates file moves from semantic decisions. The
+[validation guide](../skills/dev-bootstrap/references/migration-validation.md)
+compares discovered records with the filesystem inventory so a validator
+that ignored legacy files cannot silently drop them.
 
 ---
 
@@ -168,7 +208,7 @@ Projects adopting this workflow may also use executable Node/shell tooling (`too
 
 ## 5. Adoption
 
-Follow the [installation guide](../README.md) for host-specific setup. When adopting the plugin in an existing project, preserve local conventions and record project-specific differences in AGENTS.md.
+Follow the [installation guide](../README.md) for host-specific setup. Keep local safeguards and document project-specific exceptions in AGENTS.md. Explicit adoption can replace in-scope path conventions.
 
 ---
 

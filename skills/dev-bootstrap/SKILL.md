@@ -1,41 +1,74 @@
 ---
 name: dev-bootstrap
 description: >-
-  Scaffold a new or existing repository to adopt the dev-plugin engineering
-  workflow: optional colocated JJ + Git initialization, a slim project-specific
-  AGENTS.md, CONTRIBUTING.md, ROADMAP.md, GitHub issue templates, and optional
-  .agents/plugins.json wiring. Use when setting up a new repo or onboarding an
-  existing repo onto dev-plugin.
+  Initialize new repositories, audit existing projects against dev-plugin
+  conventions without edits, or adopt and migrate documentation, specifications,
+  roadmaps and validation tooling. Use for repository onboarding, gap analysis
+  and structural standardization.
 ---
 
-# Bootstrap Repository for `dev-plugin`
+# Bootstrap a repository
 
-Follow the [document layout](../dev-doc-review/references/document-layout.md). Inspect existing root and package docs. Adapt contributor and agent pointers to actual locations. Link existing overviews from the README when in scope. Create narrative docs only for real content.
+Choose the mode by the requested result. Honor scope and stopping points.
+Explain-only requests stay in chat. Never infer permission to publish, change
+remote trackers, commit or reconfigure VCS from a request to organize files.
 
-Onboard a repository cleanly without duplicating `dev-plugin`'s universal rules
-into every project.
+| Intent | Mode | Action |
+| --- | --- | --- |
+| Set up, bootstrap or fill missing conventions | Initialize | Scaffold missing essentials. Preserve established paths and working content. |
+| Assess, audit, dry-run or plan migration | Audit | Read only. Return findings and a proposed plan in chat. |
+| Adopt, migrate or standardize repository conventions | Adopt | Apply the requested structural changes and validate them. |
 
-Locate the canonical docs and diagram format during setup. Preserve existing conventions and record where contributors should update diagrams. Avoid placeholder architecture files. See [diagram guidance](../dev-doc-review/references/diagramming.md).
+For ambiguous existing-repo requests, prefer audit when intent to edit is
+unclear. If asked to audit then adopt, inventory once and proceed through
+adoption unless the user requested a stop. Keep ordinary document edits in
+place. Source code refactors belong to dev-implement.
 
-## 1. Inspect the Target Repository
+## Audit
+
+Read the [repository audit](./references/repository-audit.md). Do not edit,
+create a report file, initialize directories, install dependencies, run
+project scripts or make external changes. Stop after reporting findings.
+
+## Adopt
+
+Follow the [adoption workflow](./references/adoption-workflow.md), including
+before/after checks. Explicit migration overrides the usual location
+preference within scope. Keep semantics intact. Flag consolidation candidates
+for maintainer review. Stop after validation and handoff.
+
+## Initialize
+
+Initialize the workflow only. A language, test command or milestone describes
+the project. Do not create application code, tests, package files or implement
+a milestone unless separately requested. Report an empty test suite honestly.
+
+Only this mode runs the scaffold below. Use the existing
+[document layout](../dev-doc-review/references/document-layout.md) and
+[diagram conventions](../dev-doc-review/references/diagramming.md).
+Link existing overviews where appropriate. Avoid placeholder narrative docs.
+On repeat runs leave aligned files unchanged. If legacy records need moving,
+report the proposed adoption separately.
+
+### 1. Inspect the Target Repository
 
 Before creating or editing files:
 1. Check existing VCS setup (`.jj/`, `.git/`, remote URL).
 2. Identify the language/toolchain (`Cargo.toml`, `package.json`,
    `pyproject.toml`, `go.mod`, `justfile`, etc.).
 3. Check for existing `AGENTS.md`, `CONTRIBUTING.md`, `ROADMAP.md`,
-   `.github/ISSUE_TEMPLATE/`, or `.agents/` files so you merge rather than
+   `.github/ISSUE_TEMPLATE/`, or host-specific configuration files so you merge rather than
    clobber existing project conventions.
 4. Inventory `specifications/`, any existing requirement and contract records,
    validation scripts and traceability links before choosing destinations.
 
-## 2. Optional VCS Setup (Colocated JJ + Git)
+### 2. Optional VCS Setup (Colocated JJ + Git)
 
 If the user wants colocated JJ + Git and `.jj/` does not yet exist:
 - Existing Git repo: `jj git init --colocate`
 - Brand-new directory: `jj git init --colocate <path>`
 
-## 3. Scaffold Core Project Files
+### 3. Scaffold Core Project Files
 
 Use the starter templates under `./resources/` and customize all `<placeholders>`
 to match the target repository:
@@ -51,18 +84,25 @@ to match the target repository:
 3. **`ROADMAP.md`** from
    [resources/ROADMAP.md.tmpl](./resources/ROADMAP.md.tmpl):
    - Initialize the four-column delivery table under `## Delivery order`.
+     Use supplied or verified tracker data only. If unavailable, leave an
+     empty table and report pending setup. Never invent URLs or claim the
+     incomplete roadmap validates.
 4. **`.github/ISSUE_TEMPLATE/`** (optional, recommended for GitHub repos):
    - Copy `feature.md`, `defect.md`, and `decision.md` from
      `./resources/issue-templates/`.
-5. **`.agents/plugins.json`** (only if the repo should pin `dev-plugin` for
-   collaborators rather than relying on each developer's global config).
+5. **Optional team installation.** Only when requested, identify the target
+   host and version from project instructions or the user. Verify support for
+   repository-level plugin pinning and the configuration format before editing.
+   Preserve unrelated entries. If support is unknown, report the missing
+   evidence and skip that configuration. Do not infer the team's host from
+   the current session or change personal settings.
 6. **`.github/workflows/specs.yml`** (optional, from
    [resources/specs-ci.yml.tmpl](./resources/specs-ci.yml.tmpl)):
    - Add when the repo wants GitHub Actions CI to enforce `ROADMAP.md` and
      `specifications/` validation using `dev-plugin`'s bundled validators
      without vendoring them. Pin `ref` to a release tag or commit SHA.
 
-### Required specification directories
+#### Required specification directories
 
 Create both directories from the repository root for every new or existing
 project. Keep them in fresh clones by adding a hidden `.gitkeep` only to
@@ -79,12 +119,12 @@ done
 - Put `REQ-<DOMAIN>-<NNN>.md` under `specifications/requirements/`.
 - Put `<DOMAIN>-<TOPIC>-<NNN>.yaml` under `specifications/contracts/`.
 - Use the [dev-spec layout and migration rules](../dev-spec/SKILL.md) for
-  existing records. Check for collisions before moving files. Update links,
-  validators and report paths. Keep unrelated files intact.
+  existing records. Leave relocation to explicit adoption.
 - Include both paths in project guidance, even when adapting existing files.
 
-## 4. Verify & Hand Off
+### 4. Verify & Hand Off
 
+- Apply the relevant [validation checks](./references/migration-validation.md).
 - Run the placement check in `dev-spec`. Verify both directories will exist
   after checkout. When records exist, validate them and compare the discovered
   IDs with the inventory. Report any omissions or collisions before handoff.

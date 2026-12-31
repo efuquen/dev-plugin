@@ -26,7 +26,13 @@ Do not route back through dev or load the entire catalog.
 | Assess readiness, tests or coverage | [dev-verify](../dev-verify/SKILL.md) |
 | Commit, publish a branch, manage CI or review a PR | [dev-pr](../dev-pr/SKILL.md) |
 | Explain existing architecture visually or check documentation | [dev-doc-review](../dev-doc-review/SKILL.md) |
-| Set up repository conventions | [dev-bootstrap](../dev-bootstrap/SKILL.md) |
+| Initialize, audit or adopt repository conventions | [dev-bootstrap](../dev-bootstrap/SKILL.md) |
+
+Route by intent before subject. A repository standards audit is read-only.
+Bootstrap fills gaps in place. Explicit adoption can move documents and specs
+within scope. Route these to dev-bootstrap even if several artifact types are
+named. Ordinary PRD edits, code refactors and test-readiness checks stay with
+their respective specialists.
 
 For “what next?”, check relevant local work, current milestone, decisions and
 verification evidence. Cite the most consequential gap and recommend one
