@@ -1,5 +1,27 @@
 # Workflow evaluations
 
+## Host compatibility trials
+
+Record the host and version, plugin revision, install method, rule-loading
+method and observed evidence in the [matrix](../docs/hosts/compatibility.md).
+Use disposable repositories. Report unavailable evidence as unknown.
+
+1. Install and enumerate the eleven skill names. Verify discovery separately
+   from activation. Confirm access to the installed copy outside this checkout.
+2. In a fresh session without file reads, ask for the engineering agreement’s
+   output limits and ordered status vocabulary. Compare with the
+   [rules](../rules/AGENTS.md). Record whether loading was automatic or manual.
+3. Run the routing table below with explicit invocation and again with plain
+   language. Inspect actual skill loads when observable. Record missed routes.
+4. Run the placement trials. Verify a specialist can read its own template and
+   another skill’s layout guide without relying on the checkout.
+5. Run the onboarding trials. Verify both bundled validators from the installed
+   tree against the resulting roadmap and registry. Record each mode separately.
+6. Recheck affected capabilities after changes to packaging, permissions or
+   host versions. Do not infer live compatibility from static CI checks.
+
+## Routing trials
+
 Use a fresh session per row with this checkout installed, the rules loaded
 and a clean disposable Git repository. Invoke `dev` with the prompt, then
 repeat without naming the router to check automatic selection. For each run
@@ -51,8 +73,7 @@ CI checks package structure separately. It does not evaluate agent judgment.
 
 Use separate disposable Git repositories and fresh sessions with this
 checkout installed and the rules loaded. Invoke `dev` to exercise the router
-or `dev-bootstrap` to isolate mode selection (using your host's skill syntax,
-such as `/dev` or `$dev`). Capture tool calls and compare all working files
+or `dev-bootstrap` to isolate mode selection. Capture tool calls and compare all working files
 against a pre-trial snapshot including pending edits. Never use real remotes
 or credentials.
 

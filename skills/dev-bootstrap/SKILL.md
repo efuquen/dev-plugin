@@ -57,7 +57,7 @@ Before creating or editing files:
 2. Identify the language/toolchain (`Cargo.toml`, `package.json`,
    `pyproject.toml`, `go.mod`, `justfile`, etc.).
 3. Check for existing `AGENTS.md`, `CONTRIBUTING.md`, `ROADMAP.md`,
-   `.github/ISSUE_TEMPLATE/`, or `.agents/` files so you merge rather than
+   `.github/ISSUE_TEMPLATE/`, or host-specific configuration files so you merge rather than
    clobber existing project conventions.
 4. Inventory `specifications/`, any existing requirement and contract records,
    validation scripts and traceability links before choosing destinations.
@@ -90,8 +90,12 @@ to match the target repository:
 4. **`.github/ISSUE_TEMPLATE/`** (optional, recommended for GitHub repos):
    - Copy `feature.md`, `defect.md`, and `decision.md` from
      `./resources/issue-templates/`.
-5. **`.agents/plugins.json`** (only if the repo should pin `dev-plugin` for
-   collaborators rather than relying on each developer's global config).
+5. **Optional team installation.** Only when requested, identify the target
+   host and version from project instructions or the user. Verify support for
+   repository-level plugin pinning and the configuration format before editing.
+   Preserve unrelated entries. If support is unknown, report the missing
+   evidence and skip that configuration. Do not infer the team's host from
+   the current session or change personal settings.
 6. **`.github/workflows/specs.yml`** (optional, from
    [resources/specs-ci.yml.tmpl](./resources/specs-ci.yml.tmpl)):
    - Add when the repo wants GitHub Actions CI to enforce `ROADMAP.md` and

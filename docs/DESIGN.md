@@ -1,9 +1,21 @@
 # Dev Workflow technical design
 
 The [product requirements](PRD.md) define the outcomes. This guide describes
-how the plugin delivers them. The host discovers skills from their metadata.
-In Codex a trusted [SessionStart hook](../hooks/hooks.json) loads the shared
-rules. An explicit skill invocation also works when the hook is inactive.
+how the plugin delivers them.
+
+## Host integration contract
+
+Each integration must make three capabilities available. See the
+[setup guide](hosts/setup.md) for host-specific instructions and the
+[compatibility matrix](hosts/compatibility.md) for evidence.
+
+1. **Discover skills.** Expose skill metadata and the entire installed tree,
+   including sibling references, templates and bundled scripts.
+2. **Load rules.** Supply `rules/AGENTS.md` at session start or explicitly
+   include it as context. Report manual setup separately from automatic loading.
+3. **Invoke a skill.** Translate the host’s invocation mechanism into a skill
+   name and request. Support explicit selection even when automatic routing
+   is unavailable. The router and specialists use the same procedures either way.
 
 ```mermaid
 flowchart TD
@@ -24,19 +36,27 @@ to find existing artifacts before choosing a destination.
 
 ## 1. Repository & Plugin Architecture
 
+Run `node --test scripts/portability.test.mjs` from the repository root.
+CI checks the README, shared manifest, rules, skills, docs and evaluations
+for known host names, configuration paths, invocation syntax and tool calls.
+Keep integration examples in `docs/hosts/`. Manifests for individual hosts,
+hooks and test fixtures live outside the shared paths. Add a failing example
+and a nearby legitimate use when extending the guard. Review new integrations
+for semantic assumptions that a text scan cannot detect.
+
 `dev-plugin` is a colocated JJ + Git repository structured directly as a valid plugin bundle:
 
 ```text
 dev-plugin/
 ├── plugin.json                        # Plugin manifest (name, description, version, repository)
-├── .codex-plugin/plugin.json          # Codex manifest
 ├── docs/
 │   ├── PRD.md                         # Product outcomes
-│   └── DESIGN.md                      # System architecture
-├── hooks/hooks.json                   # Codex session initialization
+│   ├── DESIGN.md                      # System architecture
+│   └── hosts/                         # Integration guides and evidence
+├── hooks/                             # Optional session integration
 ├── README.md                          # Human-facing installation & usage guide
 ├── rules/
-│   └── AGENTS.md                      # Thin, universal always-on rules & skill router
+│   └── AGENTS.md                      # Shared engineering rules & skill router
 └── skills/
     ├── dev/
     │   └── SKILL.md                   # Intent routing and handoffs

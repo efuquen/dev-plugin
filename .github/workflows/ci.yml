@@ -35,7 +35,8 @@ jobs:
           for doc in guides:
               assert "```mermaid" in doc.read_text()
           references = list(root.glob("skills/*/references/*.md"))
-          for doc in guides + skills + references + [root / "evals/README.md"]:
+          host_docs = list(root.glob("docs/hosts/*.md"))
+          for doc in guides + skills + references + host_docs + [root / "evals/README.md"]:
               for link in re.findall(r"\]\((?!https?://)([^ )#]+)\)", doc.read_text()):
                   assert (doc.parent / link).is_file(), (doc, link)
           router = (root / "skills/dev/SKILL.md").read_text()
@@ -48,6 +49,13 @@ jobs:
               assert m and m.group(1) == s.parent.name, f"bad frontmatter in {s}"
           print(f"OK: manifest and {len(skills)} skills valid")
           '
+
+      - name: Check shared instructions for host coupling
+        run: >-
+          node --test --experimental-test-coverage
+          --test-coverage-include=scripts/portability.mjs
+          --test-coverage-lines=95 --test-coverage-branches=90
+          scripts/portability.test.mjs
 
       - name: Install dev-spec validator dependencies
         working-directory: skills/dev-spec/scripts

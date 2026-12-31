@@ -27,7 +27,7 @@ outside scope.
 1. **Thin always-on rules, rich on-demand skills.** Keep `rules/AGENTS.md` concise (~40–60 lines) so it protects context budget. Move multi-step procedures, checklists, and templates into `skills/<name>/SKILL.md` (progressive disclosure).
 2. **Zero-dependency core, tool-aware adaptation.** Every skill must work out of the box in a brand-new repo using standard CLIs (`jj`, `git`, `gh`, `cargo`, `pnpm`, etc.), while automatically detecting and delegating to repo-local automation (e.g., `tools/project/cli.mjs`, `tools/contracts`, `tools/docs/check.sh`, `justfile`) when present.
 3. **Domain-agnostic.** Never hardcode project-specific domain constraints (such as product-specific privacy rules or a particular database stack). Those stay in each project's own slim `AGENTS.md`.
-4. **Cross-agent portable.** Follow the standard `skills/<name>/SKILL.md` (YAML frontmatter + Markdown) and `AGENTS.md` conventions so the same repository works natively in Antigravity and can be symlinked or imported into Claude Code, Codex, Cursor, and Gemini CLI.
+4. **Agent-host neutrality.** Shared instructions, templates, references and evaluation scenarios use skill names and capabilities. Keep host-specific syntax, tools, configuration and setup in adapters or integration guides. Back compatibility claims with the [host matrix](hosts/compatibility.md).
 5. **Preserve strict engineering guarantees.** Do not dilute TDD, Design by Contract, explicit approval before semantic changes, or the distinction between *implemented*, *verified*, *committed*, *pushed*, and *released*.
 6. **Visual by design.** Preserve useful diagrams in canonical documents. Maintain them as behavior changes and keep a prose explanation for readers without rendering support.
 
@@ -113,14 +113,14 @@ See the [onboarding trials](../evals/README.md) for acceptance scenarios.
 1. **Phase 1 — Foundation & Core Daily Skills**
    - `plugin.json`, `README.md`, thin `rules/AGENTS.md`
    - `dev-pr`, `dev-implement`, and `dev-verify`
-   - Local install test in Antigravity (verify plugin discovery and skill activation)
+   - Test installation, discovery and skill activation per host.
 2. **Phase 2 — Tracking & Documentation Skills**
    - `dev-track` + `dev-doc-review`
 3. **Phase 3 — Formal Specs & Repo Bootstrapping**
    - `dev-spec` + `dev-bootstrap` (with starter templates)
 4. **Phase 4 — Discovery and design (0.2.0)**
    - Add the router, discovery, PRD and design skills plus shared diagram guidance.
-   - Check both manifests, all eleven skills and bundled reference links in CI.
+   - Check manifests, all eleven skills, reference links and host neutrality in CI.
 5. **Phase 5 — Dogfooding & Validation**
    - Run the [workflow evaluations](../evals/README.md) on each target host. Record routing accuracy, missing artifacts and unintended writes. Require each scenario to meet its rubric before claiming host support.
    - Run `dev-bootstrap` on a fresh scratch repo to verify end-to-end onboarding.

@@ -4,6 +4,8 @@ These universal rules apply across repositories using `dev-plugin`. Project-spec
 
 ## Core Safeguards
 
+- **Host neutrality:** In shared workflows and examples, name skills and required capabilities. Keep host commands, tool names and configuration paths in dedicated integration guides or adapters.
+
 - **Never push directly to `main`** (including force pushes). All changes to `main` go through a pull request.
 - **Preserve unrelated work.** Inspect repository state before editing and keep changes focused and reversible.
 - **Explicit consent for external effects.** Never infer permission to transmit private data, spend money, merge pull requests, publish releases, or message external stakeholders.
