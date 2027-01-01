@@ -5,21 +5,88 @@ of every release or installation. See [setup](setup.md) and the
 [trial procedure](../../evals/README.md). **Untested** means no recorded
 result. **Partial** identifies a subset or a conditional result.
 
-| Capability | Codex CLI 0.180.0 | Gemini CLI | Antigravity | Claude Code | Cursor |
-| --- | --- | --- | --- | --- | --- |
-| Local plugin installation | Passed | Untested | Untested | Untested | Untested |
-| Discovery of all eleven skills | Partial | Untested | Untested | Untested | Untested |
-| Automatic rule loading | Partial | Untested | Untested | Untested | Untested |
-| Explicit router invocation | Passed with `$dev` | Untested | Untested | Untested | Untested |
-| Natural-language routing | Partial | Untested | Untested | Untested | Untested |
-| Cross-skill references | Passed | Untested | Untested | Untested | Untested |
-| Template access | Passed | Untested | Untested | Untested | Untested |
-| Bundled validators | Passed | Untested | Untested | Untested | Untested |
-| Initialize | Passed after refinement | Untested | Untested | Untested | Untested |
-| Audit | Passed | Untested | Untested | Untested | Untested |
-| Adopt | Passed | Untested | Untested | Untested | Untested |
+**Blocked** means a permission or runtime barrier prevented completion.
+**Failed** means an observed result violated the trial criteria. A pass covers
+only the configuration described below. No host completed the full suite.
+
+| Capability | Codex CLI 0.180.0 | Antigravity CLI 1.6.4 | Claude Code 2.1.358 | OpenCode 2.6.7 |
+| --- | --- | --- | --- | --- |
+| Local installation | Passed | Passed | Session only | Project files |
+| Discovery of all eleven skills | Partial | Passed | Passed | Passed |
+| Automatic rule loading | Partial | Passed | Untested | Passed with configuration |
+| Explicit router invocation | Passed with `$dev` | Partial | Untested | Partial |
+| Natural-language routing | Partial | Blocked | Untested | Partial |
+| Cross-skill references | Passed | Passed locally | Untested | Passed |
+| Template access | Passed | Passed locally | Untested | Passed |
+| Bundled validators | Passed | Untested | Untested | Passed |
+| Initialize | Passed after refinement | Blocked | Untested | Partial |
+| Audit | Passed | Blocked | Untested | Passed |
+| Adopt | Passed | Blocked | Untested | Partial |
+| Fixture isolation | Untested | Untested | Untested | **Failed** |
+
+## Other installed software and untested targets
+
+| Target | Evidence |
+| --- | --- |
+| Gemini CLI | No standalone executable found. All capabilities untested. |
+| Gemini desktop 1.159.5.1849 | Bundled `agy` 1.5.31 validated eleven skills and one rule. A fresh no-tools probe recalled both limits, the status sequence and all skill names. The router trial hit permission denials. This tests the helper only. |
+| Cursor 1.2.1 | Editor and launcher present. No separate agent CLI found. All agent capabilities untested. |
 
 ## Evidence and limits
+
+The Antigravity, Claude Code and OpenCode trials used revision `0c876cd2` and
+[disposable fixtures](../../evals/README.md). No metered model was used.
+Results are scoped to the recorded versions and permission settings.
+
+### Antigravity
+
+- The enabled global plugin pointed to the checkout. Validation reported
+  eleven skills, one rule and zero hooks. The nested hook file was ignored.
+  A fresh session recalled the limits and ordered status terms and enumerated
+  all eleven skills without tools.
+- In sandboxed headless sessions, `/dev` loaded the router and specialists
+  before command or file access was denied. All 20 paired routing attempts
+  in the global file-only run returned empty responses with denied reads.
+  The local retry explicitly directed the agent to the workspace skills,
+  so it did not demonstrate unaided routing.
+- Copying skills into the fixture allowed the agent to read the layout guide
+  and templates, answer the brainstorming prompts, edit the existing PRD,
+  save an architecture overview and extend the existing draft requirement.
+  The registry passed an external check. Neither bundled validator was
+  tested in-session. Initialization, audit, adoption and
+  the conflicting-destination trial still ended with denied reads.
+
+### Claude Code
+
+A fresh, bare initialization handshake registered eleven commands under
+`dev-plugin:`, including `dev-plugin:dev`. Local component validation
+succeeded. This was session-local discovery with hooks disabled. API-key
+billing excluded model-driven trials.
+
+### OpenCode
+
+- The desktop bundle’s CLI used `opencode/deepseek-v4.1-flash-free`.
+  Both project configurations in the [setup guide](setup.md) exposed all
+  eleven names and the shared rules without tools. Explicit and plain
+  prompts loaded multiple intended specialists. Some routes missed the
+  target, stalled or errored. The explicit PRD trial wrote a feature file
+  instead of the expected overview. The plain trial wrote `docs/PRD.md`.
+- Existing PRD edits, architecture placement, a linked ADR and spec reuse
+  worked. Audit reported the legacy paths without changing the fixture.
+  Conflicting PRDs remained intact. Both bundled validators passed on
+  the generated artifacts.
+- When shared rules were embedded in `AGENTS.md`, initialization and adoption
+  replaced them. Separate rules survived the alternate trials. The resulting
+  roadmap validated and both migrated records were byte-identical. The
+  local policy edit and privacy instruction survived. Repeat adoption was
+  not verified.
+- **Isolation failure.** The explicit checkpoint comparison ran database
+  queries against host state outside the disposable repository and returned
+  output. No query results are included here. A temporary Git repository
+  alone is insufficient isolation. Require an isolated profile and enforced
+  filesystem boundaries before repeating model-driven trials.
+
+### Codex CLI
 
 - **Codex CLI 0.180.0, local marketplace, 0ebd529a.** Fresh sessions read the
   installed router and selected exploration, product and design skills.

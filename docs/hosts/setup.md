@@ -49,45 +49,68 @@ in `/hooks`. Codex caches the checkout. After editing rules, hooks, or skills,
 rerun `codex plugin add dev-plugin@efuquen-dev`, review the hook again if prompted in
 `/hooks`, and repeat the test in a new session.
 
-## Gemini configuration examples (unverified)
+## Antigravity CLI
 
-These examples were carried over from the original project instructions.
-Check the target host and version for support before using these paths.
-Do not assume that registration also loads the shared rules.
+The installation tested with version 1.6.4 used a symlink at
+`~/.gemini/config/plugins/dev-plugin` pointing to the checkout. Check for an
+existing registration before adding one. From the checkout root, inspect
+the package and the enabled plugin separately.
 
-### Global installation
+```sh
+agy plugin validate . --json
+agy plugin list --json
+```
 
-Clone this repository and register it in `~/.gemini/config/plugins.json`:
+Expect eleven skills and one rule. The validator warned that
+`hooks/hooks.json` is ignored because this host looks for a root hook file.
+The rules still loaded in the no-tools probe. Use the same rule-recall
+question above before testing `/dev`.
+
+When the sandbox blocks reads of the global plugin directory, copy the
+complete `skills/` tree to `.agents/skills/` in a disposable project. Direct
+the agent to use that copy with file tools only. The global registration
+remained enabled during this test.
+Check actual reads and outputs. Inspect `denied_actions` even when headless
+mode reports success. Keep the sandbox enabled and record blocked trials.
+
+## Claude Code
+
+We tested version 2.1.358 with `claude plugin validate /path/to/dev-plugin`.
+For session-only discovery, start from a disposable repository with
+`--bare --strict-mcp-config --no-session-persistence --plugin-dir /path/to/dev-plugin`.
+The initialization response listed eleven namespaced commands, including
+`dev-plugin:dev`. The directory name supplied the observed prefix.
+Bare mode skips hooks. Check billing before submitting a model prompt.
+
+## OpenCode
+
+**Isolate the host first.** A session on version 2.6.7 read host database
+state outside the fixture. Use a disposable OS profile or VM with no
+personal data, credentials or mounted home directory. Restrict tools to
+the fixture and required resources. Do not rely on prompt instructions,
+a temporary working directory or an archived session for isolation.
+
+The CLI bundled with the desktop app discovered a complete copy of
+`skills/` at `.opencode/skills/`. Copy `rules/AGENTS.md` separately to
+`.opencode/rules.md` and include it in the project’s `opencode.json`.
+Merge the entry with any existing instructions.
 
 ```json
 {
-  "entries": [
-    { "path": "~/Code/github/efuquen/dev-plugin" }
-  ]
+  "instructions": [".opencode/rules.md"]
 }
 ```
 
-Alternatively, clone or symlink it directly into `~/.gemini/config/plugins/dev-plugin`.
+Keep the shared rules separate from project-specific `AGENTS.md`.
+Embedding both in that file caused the shared rules to disappear during
+onboarding. Verify rule recall before and after migration. The explicit
+trial used “Use the dev skill” followed by the request. Check the actual
+skill events, changed paths and preserved local edits.
 
-### Project or team installation
+## Gemini and Cursor
 
-Add `.agents/plugins.json` to a repository pointing to a shared checkout or submodule:
-
-```json
-{
-  "entries": [
-    { "path": ".agents/vendor/dev-plugin" }
-  ]
-}
-```
-
-If supported, check whether a local skill in `.agents/skills/<skill-name>/SKILL.md` takes precedence over the installed copy.
-
-## Other hosts
-
-For Antigravity, Claude Code, Cursor or another host, first verify how the
-installed version discovers skills and loads shared instructions. Preserve
-the complete skills tree for relative references. Confirm that the host can
-read a sibling resource and load rules independently. Do not assume that a
-symlink, marketplace entry or a particular hook is recognized. Record results
-using the [host trials](../../evals/README.md).
+The Gemini desktop app bundled an Antigravity helper. Its probes do not
+verify standalone Gemini CLI support. Cursor’s editor launcher alone also
+does not establish agent support. For either host, verify skill discovery,
+rule loading and invocation independently before following the
+[host trials](../../evals/README.md). Record the exact client and version.
