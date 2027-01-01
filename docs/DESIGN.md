@@ -180,7 +180,7 @@ flowchart TD
     D[Component and design decision] --> C[Contract and clauses]
     R -->|obligation traces| C
     C --> T[Implementation and tests]
-    R --> V[Generated capability overview]
+    R --> V[Optional capability overview]
     C --> V
     T --> V
 ```
@@ -200,11 +200,19 @@ YAML comments for direct design pointers during the pilot. Try a review
 summary on one change before extending the validator. If shared contracts
 have multiple owners, show each relationship and flag ambiguous ownership.
 
-**Navigation.** Prototype a deterministic `specifications/README.md` outside
+**Pilot.** Start from the [organized baseline](../ROADMAP.md#specification-review-pilot).
+Walk the scheduling loop against contract clauses. For a crash after a claim,
+show where journal protection ends and proposed restart reconciliation begins.
+For a changed revision, check that approval and merge refer to the reviewed
+head. Report discrepancies with both sources and a question for the owner.
+Test section links and a change summary before adding tooling.
+
+**Conditional navigation.** If the roadmap and trace report still leave
+reviewers unable to find evidence, prototype a deterministic `specifications/README.md` outside
 both record trees. Group guarantees by capability and component, link to
 source sections and record IDs, and reuse the validator's trace data for
 implementation and test links. Keep `TRACEABILITY.md` for detailed coverage.
-A hand-maintained index would duplicate relationships on every edit.
+Reuse the roadmap’s capability mapping. A hand-maintained index would duplicate relationships on every edit.
 Generation costs tooling work but allows a stale view to be detected by
 regeneration and comparison.
 

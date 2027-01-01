@@ -101,6 +101,11 @@ chosen. This is a [planned workflow](DESIGN.md#proposed-specification-review-wor
   to resolve. A reviewer can return to the owning document for clarification
   before approving behavior. Never infer approval from a trace or a summary.
 
+Reviewers should distinguish shipped safeguards from planned behavior and
+spot when a design omits a contractual guarantee. First test improvements to
+existing documents and review summaries against the organized baseline in
+agent-orchestrator PR #29. Add navigation only if it improves measured results.
+
 Use the [pilot](../ROADMAP.md#specification-review-pilot) to compare unaided
 reviews before and after cleanup. The proposed test is whether an unfamiliar
 reviewer can answer those questions and locate supporting evidence or identify

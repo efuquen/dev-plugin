@@ -15,25 +15,24 @@ preceded only by `Complete` rows and followed only by `Planned` rows.
 
 **0.4 · Start with a real cleanup.** Test the [review goals](docs/PRD.md#reviewing-agent-decisions-across-specifications)
 and [cross-skill design](docs/DESIGN.md#proposed-specification-review-workflow)
-on [agent-orchestrator](https://github.com/efuquen/agent-orchestrator/tree/9cee73c648d05d919d73342b8668ea0ef86d2f02/specifications).
-The baseline contains 15 requirements and 15 contracts. Equal counts alone
-do not establish duplication.
+on agent-orchestrator [PR #29](https://github.com/efuquen/agent-orchestrator/pull/29) at [87b3fa6](https://github.com/efuquen/agent-orchestrator/tree/87b3fa6cd15223a118fdd595cf71f5724a9e3723).
+This organized baseline includes the product and design split, a decision
+record and generated traces. Keep [9cee73c](https://github.com/efuquen/agent-orchestrator/tree/9cee73c648d05d919d73342b8668ea0ef86d2f02)
+for historical comparison. Record subsequent fixes separately.
 
-1. Give a reviewer the pinned checkout and `CLAIM-LIVE-001`. Ask what happens
-   when a run stops after claiming an issue, what prevents duplicate work,
-   and when a human must intervene. Have them find the product basis, owning
-   component, rationale for the single-host limit, `REQ-CLAIM-001`, its
-   snapshot dependency and any implementation or test evidence. Record gaps.
-2. On a trial branch, reconnect the claim and snapshot records to their
-   sources. Review overlaps and justify splits before proposing consolidation.
-   Preserve history and compare discovered IDs and traces before and after.
-   Preview the capability overview and a change summary with open questions.
-3. Repeat with a fresh reviewer under the same conditions. Record revisions,
-   timing, answer accuracy, missing evidence and maintainer feedback separately
-   from validator results. Use the five-minute trial to decide what to revise
-   before expanding cleanup to the remaining capabilities.
+1. Start at `CLAIM-LIVE-001`. Ask an unfamiliar reviewer how a claim survives
+   a crash before branch creation, what prevents duplicates and when to escalate.
+   Locate the single-host rationale or flag its absence. Distinguish existing
+   journal safeguards from proposed snapshot and claim recovery.
+2. On a trial branch, connect those records to their owners and decisions.
+   Compare the scheduling loop with recovery and reviewed-head guarantees.
+   Explain discrepancies in a review summary. Preserve IDs, approvals and traces.
+3. Repeat with a fresh reviewer. Compare time, accuracy and gaps against
+   the five-minute goal. Record revisions and feedback separately from checks.
+   Only try an overview if navigation still causes failures. Measure its
+   added value separately before expanding cleanup.
 
-**0.5 · Make the checks repeatable.** Use the trial findings to build a small
-portable fixture covering shared contracts, missing rationale, stale links
-and unsupported agent assumptions. Check generated navigation and review
-summaries against expected evidence. Retain a human comprehension trial.
+**0.5 · Make the checks repeatable.** Model an organized repository with valid
+links but missing rationale, shared contracts and conflicting design claims.
+Test summaries against evidence, including stale approvals and interrupted
+claims. Test freshness for any generated view. Retain a human review trial.
