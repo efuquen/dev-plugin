@@ -15,16 +15,16 @@ only the configuration described below. No host completed the full suite.
 | Discovery of all eleven skills | Partial | Passed | Passed | Passed |
 | Automatic rule loading | Partial | Passed | Untested | Passed with configuration |
 | Explicit router invocation | Passed with `$dev` | Partial | Untested | Partial |
-| Natural-language routing | Partial | Partial | Untested | Partial |
+| Natural-language routing | Partial | Blocked | Untested | Partial |
 | Cross-skill references | Passed | Passed locally | Untested | Passed |
 | Template access | Passed | Passed locally | Untested | Passed |
-| Bundled validators | Passed | Partial | Untested | Passed |
+| Bundled validators | Passed | Untested | Untested | Passed |
 | Initialize | Passed after refinement | Blocked | Untested | Partial |
 | Audit | Passed | Blocked | Untested | Passed |
 | Adopt | Passed | Blocked | Untested | Partial |
 | Fixture isolation | Untested | Untested | Untested | **Failed** |
 
-### Other installed software and untested targets
+## Other installed software and untested targets
 
 | Target | Evidence |
 | --- | --- |
@@ -34,7 +34,7 @@ only the configuration described below. No host completed the full suite.
 
 ## Evidence and limits
 
-The following local trials used the 0.2.0 checkout at `0c876cd2` and
+The Antigravity, Claude Code and OpenCode trials used revision `0c876cd2` and
 [disposable fixtures](../../evals/README.md). No metered model was used.
 Results are scoped to the recorded versions and permission settings.
 
@@ -47,12 +47,13 @@ Results are scoped to the recorded versions and permission settings.
 - In sandboxed headless sessions, `/dev` loaded the router and specialists
   before command or file access was denied. All 20 paired routing attempts
   in the global file-only run returned empty responses with denied reads.
-  A successful process exit did not establish task completion.
+  The local retry explicitly directed the agent to the workspace skills,
+  so it did not demonstrate unaided routing.
 - Copying skills into the fixture allowed the agent to read the layout guide
   and templates, answer the brainstorming prompts, edit the existing PRD,
   save an architecture overview and extend the existing draft requirement.
-  The resulting registry passed external validation. The session did not
-  demonstrate running both validators. Initialization, audit, adoption and
+  The registry passed an external check. Neither bundled validator was
+  tested in-session. Initialization, audit, adoption and
   the conflicting-destination trial still ended with denied reads.
 
 ### Claude Code
