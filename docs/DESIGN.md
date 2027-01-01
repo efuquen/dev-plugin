@@ -168,6 +168,55 @@ Only invariants that apply to *every* turn belong in `rules/AGENTS.md`:
   - Explicit maintainer agreement required before approval or semantic changes; open decisions forbidden in `approved`/`active` records; never demote records to evade failing checks.
   - **Tool adaptation:** If `tools/contracts` exists in the repo, run its `check`, `test`, and `report | diff - TRACEABILITY.md` gates. In repos without the validator, still apply the templates and review discipline cleanly.
 
+#### Proposed specification review workflow
+
+The [review outcome](PRD.md#reviewing-agent-decisions-across-specifications)
+requires navigation in both directions. Today the validator follows obligations
+to clauses and code annotations. Those links alone cannot explain a decision.
+
+```mermaid
+flowchart TD
+    P[Product outcome] --> R[Requirement and examples]
+    D[Component and design decision] --> C[Contract and clauses]
+    R -->|obligation traces| C
+    C --> T[Implementation and tests]
+    R --> V[Generated capability overview]
+    C --> V
+    T --> V
+```
+
+| Workflow | Planned responsibility |
+| --- | --- |
+| `dev-prd` | Name the capability and link its user outcome to the relevant design section. |
+| `dev-design` | Identify the responsible boundary, alternatives, accepted rationale and unresolved choices. |
+| `dev-spec` | Link records to those sources and explain any split. Extend an example or clause when the lifecycle is shared. |
+| `dev-implement` | Trace code and tests to existing guarantees. Surface new assumptions before changing approved behavior. Keep helper details in code and tests. |
+| `dev-doc-review` | Walk from a single record back to its sources. Flag conflicting rationale, overlapping guarantees and missing owners for human review. |
+| `dev-pr` | Summarize changed behavior, affected components and records, agent choices and reasons, pending decisions and verification gaps. |
+
+**First slice.** Use links and a short explanation in the requirement body.
+Point contract readers through the existing requirement references and use
+YAML comments for direct design pointers during the pilot. Try a review
+summary on one change before extending the validator. If shared contracts
+have multiple owners, show each relationship and flag ambiguous ownership.
+
+**Navigation.** Prototype a deterministic `specifications/README.md` outside
+both record trees. Group guarantees by capability and component, link to
+source sections and record IDs, and reuse the validator's trace data for
+implementation and test links. Keep `TRACEABILITY.md` for detailed coverage.
+A hand-maintained index would duplicate relationships on every edit.
+Generation costs tooling work but allows a stale view to be detected by
+regeneration and comparison.
+
+Decide after the pilot whether contract context can be derived reliably
+through requirements or needs optional structured references. Do not depend
+on comments for generation. Render unresolved links and missing traces as
+gaps, retain legacy records and preserve existing validation gates. Check
+broken references and stale output mechanically. Leave judgments about
+duplication and decision quality to reviewers. Trial generation in a preview
+before tracking output. Discard the preview if misleading without changing
+IDs, versions, approvals or trace history.
+
 ### 3.7 `dev-bootstrap`
 
 The [bootstrap skill](../skills/dev-bootstrap/SKILL.md) dispatches by intent.

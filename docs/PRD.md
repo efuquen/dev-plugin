@@ -81,6 +81,33 @@ outcome, and related clauses share a contract when they evolve together.
 Moving a record into a domain folder must preserve the discovered IDs and
 all implementation and verification links.
 
+#### Reviewing agent decisions across specifications
+
+The maintainer reported losing track of what the specifications in
+`agent-orchestrator` collectively describe. A reviewer should be able to
+start with a capability, a single record or a proposed change and explain
+what users rely on, which component guarantees it and why the behavior was
+chosen. This is a [planned workflow](DESIGN.md#proposed-specification-review-workflow).
+
+- Browse by product capability. Follow a plain-language guarantee to its
+  product outcome, architectural owner, decision rationale and supporting
+  requirements, contract clauses, implementation and tests.
+- From an isolated record, recover that same context without guessing from
+  its ID. See which other capabilities could be affected by changing it.
+- For a change, distinguish existing commitments, choices the agent made
+  and assumptions that need human judgment. Explain why any new record
+  needs a separate lifecycle.
+- When evidence is missing or contradictory, show the gap and the question
+  to resolve. A reviewer can return to the owning document for clarification
+  before approving behavior. Never infer approval from a trace or a summary.
+
+Use the [pilot](../ROADMAP.md#specification-review-pilot) to compare unaided
+reviews before and after cleanup. The proposed test is whether an unfamiliar
+reviewer can answer those questions and locate supporting evidence or identify
+its absence within five minutes. Record elapsed time, incorrect answers and
+where navigation failed. Revise the workflow before expanding it if a reviewer
+misses an unsupported decision. Fewer files alone do not establish success.
+
 ### 3.4 Delivery
 
 Once a direction is chosen, contributors can formalize behavior, plan
