@@ -83,11 +83,9 @@ all implementation and verification links.
 
 #### Reviewing agent decisions across specifications
 
-The maintainer reported losing track of what the specifications in
-`agent-orchestrator` collectively describe. A reviewer should be able to
-start with a capability, a single record or a proposed change and explain
-what users rely on, which component guarantees it and why the behavior was
-chosen. This is a [planned workflow](DESIGN.md#proposed-specification-review-workflow).
+A reviewer should be able to start with a capability, a single record or a
+proposed change and explain what users rely on, which component guarantees
+it and why the behavior was chosen. See the [proposed workflow](DESIGN.md#proposed-specification-review-workflow).
 
 - Browse by product capability. Follow a plain-language guarantee to its
   product outcome, architectural owner, decision rationale and supporting
@@ -100,18 +98,11 @@ chosen. This is a [planned workflow](DESIGN.md#proposed-specification-review-wor
 - When evidence is missing or contradictory, show the gap and the question
   to resolve. A reviewer can return to the owning document for clarification
   before approving behavior. Never infer approval from a trace or a summary.
+- Distinguish shipped safeguards from planned behavior and spot when a
+  design omits a contractual guarantee.
 
-Reviewers should distinguish shipped safeguards from planned behavior and
-spot when a design omits a contractual guarantee. First test improvements to
-existing documents and review summaries against the organized baseline in
-agent-orchestrator PR #29. Add navigation only if it improves measured results.
-
-Use the [pilot](../ROADMAP.md#specification-review-pilot) to compare unaided
-reviews before and after cleanup. The proposed test is whether an unfamiliar
-reviewer can answer those questions and locate supporting evidence or identify
-its absence within five minutes. Record elapsed time, incorrect answers and
-where navigation failed. Revise the workflow before expanding it if a reviewer
-misses an unsupported decision. Fewer files alone do not establish success.
+The [review pilot](../ROADMAP.md#specification-review-pilot) measures how
+quickly and accurately an unfamiliar reviewer can find evidence or identify gaps.
 
 ### 3.4 Delivery
 

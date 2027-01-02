@@ -28,7 +28,10 @@ for historical comparison. Record subsequent fixes separately.
    Compare the scheduling loop with recovery and reviewed-head guarantees.
    Explain discrepancies in a review summary. Preserve IDs, approvals and traces.
 3. Repeat with a fresh reviewer. Compare time, accuracy and gaps against
-   the five-minute goal. Record revisions and feedback separately from checks.
+   the five-minute goal for answering the questions and locating evidence
+   or identifying its absence. If a reviewer misses an unsupported decision,
+   revise the workflow before expanding it. Record revisions and feedback
+   separately from automated checks.
    Only try an overview if navigation still causes failures. Measure its
    added value separately before expanding cleanup.
 
